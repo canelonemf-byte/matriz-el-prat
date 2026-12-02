@@ -44,6 +44,23 @@ def _gemini_key() -> str:
     return ""
 
 
+def _litellm_key() -> str:
+    k = os.getenv("LITELLM_API_KEY") or os.getenv("LITELLM_MASTER_KEY")
+    if k:
+        return k
+    f = pathlib.Path(os.getenv("LITELLM_ENV_FILE", pathlib.Path.home() / ".secrets" / "litellm.env"))
+    try:
+        for line in f.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("export "):
+                line = line[7:].strip()
+            if line.startswith(("LITELLM_MASTER_KEY=", "LITELLM_API_KEY=")):
+                return line.split("=", 1)[1].strip().strip('"\'')
+    except OSError:
+        pass
+    return ""
+
+
 def _litellm_vivo() -> bool:
     try:
         urllib.request.urlopen(os.getenv("LITELLM_BASE_URL", "http://localhost:4000") + "/health/liveliness", timeout=2)
@@ -92,7 +109,7 @@ def chat(sistema: str, usuario: str, modo: str | None = None) -> str:
     if modo == "litellm":
         base = os.getenv("LITELLM_BASE_URL", "http://localhost:4000")
         return _post(base + "/v1/chat/completions", {"model": modelo(modo), "messages": msgs, "temperature": 0},
-                     os.getenv("LITELLM_API_KEY") or os.getenv("LITELLM_MASTER_KEY", ""))["choices"][0]["message"]["content"]
+                     _litellm_key())["choices"][0]["message"]["content"]
     raise RuntimeError("sin IA")
 
 
