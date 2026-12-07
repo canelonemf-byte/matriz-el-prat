@@ -1,0 +1,25 @@
+{
+ "liquidacion_ultimo_anio": 2025,
+ "ingresos": 14260037105,
+ "gastos": 12936768788,
+ "saldo": 1323268317,
+ "sobrantes_5_anios": 3561734292,
+ "deuda_viva": 480671.0,
+ "pmp_dias": 21,
+ "contratos_unicos_2024_mas": 4602,
+ "contratos_a_revisar": 81,
+ "menores_repetidos": 26,
+ "formacion_ultimo": {
+  "2025": 68611.1,
+  "2026": 15413.91
+ },
+ "transparencia": {
+  "publicado": 33,
+  "solo_enlace": 6,
+  "desactualizado": 10,
+  "no_encontrado": 2,
+  "no_verificado": 4,
+  "sin_documentos": 2
+ },
+ "alertas": 30
+}
