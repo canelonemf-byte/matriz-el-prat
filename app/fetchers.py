@@ -34,14 +34,40 @@ def _num(x):
         return 0.0
 
 
+# Ingresos reconocidos (IN, capítulos 1-9) por habitante: un municipio español está en torno a 1.000-4.000 €/hab.
+# Por encima de este umbral la cifra solo es posible si la fuente ha servido los importes ×100 (céntimos sin separador).
+UMBRAL_IN_EUR_HAB = 20000.0
+
+
+def normalizar_escala_liquidacion(filas: list[dict]) -> tuple[list[dict], list[int]]:
+    """Corrige, año por año, la escala ×100 que la API ytva-5kp3 sirvió en los ciclos del 25-nov al 15-dic de 2026.
+
+    Criterio verificable: suma de euros_habitant de IN del año > UMBRAL_IN_EUR_HAB y, dividida por 100, plausible (100-UMBRAL).
+    Solo se dividen por 100 importe y eur_hab de ese año; los años con escala correcta no se tocan. Devuelve los años corregidos.
+    """
+    corregidos = []
+    for anio in sorted({f["any"] for f in filas}):
+        del_anio = [f for f in filas if f["any"] == anio]
+        in_hab = sum(f["eur_hab"] for f in del_anio if f["doc"] == "IN")
+        if in_hab > UMBRAL_IN_EUR_HAB and 100.0 <= in_hab / 100.0 <= UMBRAL_IN_EUR_HAB:
+            for f in del_anio:
+                f["importe"] = round(f["importe"] / 100.0, 2)
+                f["eur_hab"] = round(f["eur_hab"] / 100.0, 2)
+            corregidos.append(anio)
+    return filas, corregidos
+
+
 def f_liquidacio():
     url, rows = soql("ytva-5kp3", f"SELECT any,codi_document,codi_estructura,desc_estructura,import,euros_habitant "
                                   f"WHERE codi_ens='{ENS10}' ORDER BY any LIMIT 5000")
+    filas = [{"any": int(r["any"]), "doc": r["codi_document"], "codigo": r["codi_estructura"],
+              "concepto": r["desc_estructura"], "importe": _num(r.get("import")),
+              "eur_hab": _num(r.get("euros_habitant"))} for r in rows]
+    filas, corregidos = normalizar_escala_liquidacion(filas)
     return {"dataset": "https://analisi.transparenciacatalunya.cat/d/ytva-5kp3",
             "descripcion": "Liquidación de presupuestos (derechos/obligaciones reconocidas). IN ingresos, DE gastos por capítulo, CF por política, IT ingresos tributarios",
-            "filas": [{"any": int(r["any"]), "doc": r["codi_document"], "codigo": r["codi_estructura"],
-                       "concepto": r["desc_estructura"], "importe": _num(r.get("import")),
-                       "eur_hab": _num(r.get("euros_habitant"))} for r in rows]}, url
+            "escala_corregida_anios": corregidos,
+            "filas": filas}, url
 
 
 def f_pressupost():
