@@ -1,0 +1,20 @@
+{
+ "anterior": "2026-12-01",
+ "cambios": [
+  {
+   "campo": "contratos_a_revisar",
+   "antes": 81,
+   "ahora": 85
+  },
+  {
+   "campo": "contratos_unicos_2024_mas",
+   "antes": 4602,
+   "ahora": 4659
+  },
+  {
+   "campo": "menores_repetidos",
+   "antes": 26,
+   "ahora": 27
+  }
+ ]
+}

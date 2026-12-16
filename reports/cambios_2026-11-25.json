@@ -1,0 +1,30 @@
+{
+ "anterior": "2026-11-23",
+ "cambios": [
+  {
+   "campo": "alertas",
+   "antes": 26,
+   "ahora": 30
+  },
+  {
+   "campo": "gastos",
+   "antes": 129367688,
+   "ahora": 12936768788
+  },
+  {
+   "campo": "ingresos",
+   "antes": 142600371,
+   "ahora": 14260037105
+  },
+  {
+   "campo": "saldo",
+   "antes": 13232683,
+   "ahora": 1323268317
+  },
+  {
+   "campo": "sobrantes_5_anios",
+   "antes": 35617343,
+   "ahora": 3561734292
+  }
+ ]
+}
