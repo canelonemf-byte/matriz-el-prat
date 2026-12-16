@@ -20,7 +20,7 @@ IA no disponible (HTTPError); iniciativas generadas por reglas.
 - **Estado:** propuesta (pendiente de decisión del usuario)
 
 ### R2. Destinar parte del superávit a inversiones financieramente sostenibles con beneficio directo para los vecinos
-- **Dato:** Sobrante (derechos − obligaciones) 2025: 1.323.268.317 €; suma últimos 5 años: 3.561.734.292 €
+- **Dato:** Sobrante (derechos − obligaciones) 2025: 13.232.683 €; suma últimos 5 años: 35.617.343 €
 - **Propuesta:** Solicitar que el Ajuntament publique el remanente de tesorería y un plan de inversiones financieramente sostenibles (eficiencia energética, accesibilidad, digitalización de servicios), con indicadores de tiempo de servicio.
 - **Base legal:** LOEPSF art. 32 y DA 6ª; TRLRHL DA 16ª
 - **Impacto estimado:** No calculable hasta conocer el remanente de tesorería (pendiente)
@@ -38,3 +38,4 @@ IA no disponible (HTTPError); iniciativas generadas por reglas.
 ## ⚠ Alerta de datos (revisión del 07-12-2026)
 La fuente oficial ytva-5kp3 (liquidación) devuelve ahora `import` y `euros_habitant` como enteros ×100 (p. ej. 2025 IN = 14.260.037.105 frente a 142.600.371,05 € en la descarga del 23-11-2026; mismas 463 filas). Las cifras de ingresos, gastos, saldo y sobrantes de este informe y del de 2026-12-01 están por tanto infladas ×100: el sobrante 2025 correcto es ≈13.232.683 € (no 1.323.268.317 €). Corrección pendiente de confirmación de Lázaro (normalizar la escala en app/fetchers.py f_liquidacio).
 
+> **Corrección 16-12-2026 (A1):** la fuente ytva-5kp3 llegó con importes ×100 en este ciclo. Las cifras de liquidación de este informe están divididas por 100 y verificadas contra la descarga oficial del 16-12-2026 (sobrante 2025 = 13.232.683,17 €; suma 5 años = 35.617.342,92 €). Corregido en app/fetchers.py (normalizar_escala_liquidacion).
