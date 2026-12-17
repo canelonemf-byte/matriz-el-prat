@@ -1,0 +1,5 @@
+variable,simbolo_latex,unidad_si_o_adim,estado_evidencia,valor_o_rango_simbolico,notas
+sobrante_2025,S_{2025},EUR,HECHO,13232683.17,Derechos reconocidos (IN) menos obligaciones reconocidas (DE) 2025; liquidacio.json (Transparencia Catalunya ytva-5kp3)
+ingresos_2025,I_{2025},EUR,HECHO,142600371.05,Derechos reconocidos 2025 (IN); misma fuente
+gastos_2025,G_{2025},EUR,HECHO,129367687.88,Obligaciones reconocidas 2025 (DE); misma fuente
+poblacion_implicita,P,1,MODELO,importe / eur_hab,Poblacion implicita calculada desde el propio dataset (mediana por año)

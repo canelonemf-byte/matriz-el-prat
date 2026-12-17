@@ -61,10 +61,24 @@ def sankey(anio):
     return fig
 
 
+# --- Visor 3D PBR adaptable (kit multiescala; Lázaro López Paz, con asistencia de IA; MIT) ---
+def visor_3d_html(extra: dict) -> str:
+    """Devuelve web/visor_3d.html con la configuración embebida actualizada (datos reales)."""
+    import json as _json, re as _re
+    ruta = pathlib.Path(__file__).resolve().parents[1] / "web" / "visor_3d.html"
+    html = ruta.read_text(encoding="utf-8")
+    fin = "<" + "/script>"
+    m = _re.search(r'<script type="application/json" id="visor-config">(.*?)' + fin, html, _re.S)
+    cfg = _json.loads(m.group(1))
+    cfg.update(extra)
+    js = _json.dumps(cfg, ensure_ascii=False).replace("<" + "/", "<" + "\\/")
+    return html[:m.start(1)] + js + html[m.end(1):]
+
+
 PAGINAS = ["🏠 Inicio", "💶 De dónde viene y a dónde va el dinero", "📊 Presupuesto y ejecución", "👥 Personal (sueldos y formación)", "💰 Sobrantes y dinero disponible",
            "📈 Tendencias y análisis", "🏦 Deuda y pago a proveedores", "📝 Contratos y proveedores", "🤝 Subvenciones y convenios",
            "🛠️ Servicios municipales y KPIs", "🏢 Empresas y entes municipales", "🏗️ Inversiones y proyectos futuros", "🏠 Impuestos (IBI y otros)",
-           "🔎 Transparencia", "🚨 Alertas", "🤖 Pregunta a la IA", "📚 Glosario y fuentes"]
+           "🔎 Transparencia", "🚨 Alertas", "🤖 Pregunta a la IA", "📚 Glosario y fuentes", "🧊 Visor 3D"]
 if track_streamlit_visit is not None:
     track_streamlit_visit(APP_NAME)
 if render_visit_badge is not None:
@@ -365,6 +379,23 @@ elif pag == PAGINAS[15]:
         with st.expander("Hechos y fuentes que puede usar la IA"):
             st.dataframe(pd.DataFrame(r["hechos"]), hide_index=True)
 
+elif pag == "🧊 Visor 3D":
+    st.title("🧊 Visor 3D de la liquidación")
+    st.write("Ingresos, gastos y saldo de cada año en 3D (gira con un dedo, zoom con dos). Datos de la liquidación oficial; nada inventado.")
+    if TOT.empty:
+        pendiente("datos de liquidación", "python -m app.fetchers")
+    else:
+        _anios = [{"anio": int(r["any"]), "ingresos": round(float(r["ingresos"]), 2), "gastos": round(float(r["gastos"]), 2),
+                   "saldo": round(float(r["saldo"]), 2)} for _, r in TOT.iterrows()]
+        _u = _anios[-1]
+        import streamlit.components.v1 as _components
+        _components.html(visor_3d_html({
+            "datos": {"anios": _anios, "serie": [{"etiqueta": str(a["anio"]), "valor": round(a["saldo"] / 1e6, 2)} for a in _anios[-8:]]},
+            "metricas": [{"etiqueta": f"Sobrante {_u['anio']}", "valor": E(_u["saldo"]), "evidencia": "HECHO"},
+                         {"etiqueta": f"Ingresos {_u['anio']} (IN)", "valor": E(_u["ingresos"]), "evidencia": "HECHO"},
+                         {"etiqueta": f"Gastos {_u['anio']} (DE)", "valor": E(_u["gastos"]), "evidencia": "HECHO"}],
+        }), height=620, scrolling=False)
+        fuente(FUENTE_LIQ)
 else:
     st.title("Glosario y fuentes")
     for t, d in {"Derechos reconocidos": "Dinero que el Ayuntamiento tiene derecho a cobrar en el año (aunque aún no lo haya cobrado).",
