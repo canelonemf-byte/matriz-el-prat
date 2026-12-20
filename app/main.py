@@ -105,7 +105,7 @@ if pag == PAGINAS[0]:
         al = A.alertas(); c[3].metric("Alertas activas", len(al))
         fuente(FUENTE_LIQ, "https://dadesobertes.seu-e.cat")
         st.subheader(f"El dinero de {ULT}, de un vistazo")
-        st.plotly_chart(sankey(ULT), use_container_width=True)
+        st.plotly_chart(sankey(ULT), width="stretch")
         st.caption("Izquierda: de dónde viene el dinero (derechos reconocidos). Derecha: en qué se gasta por grandes áreas (obligaciones reconocidas).")
         st.subheader("Alertas más importantes")
         for a in [a for a in al if a["nivel"] == "alta"][:6]:
@@ -115,23 +115,29 @@ if pag == PAGINAS[0]:
 
 elif pag == PAGINAS[1]:
     st.title("De dónde viene y a dónde va el dinero")
-    anio = st.select_slider("Año", sorted(LIQ["any"].unique()), value=ULT)
-    st.plotly_chart(sankey(anio), use_container_width=True)
-    l = LIQ[LIQ["any"] == anio]
-    c1, c2 = st.columns(2)
-    with c1:
-        st.subheader("De dónde viene"); x = l[l.doc == "IN"][["nombre", "importe"]].sort_values("importe", ascending=False)
-        st.plotly_chart(px.pie(x, names="nombre", values="importe", hole=.4), use_container_width=True)
-        tot = x.importe.sum(); top = x.iloc[0]
-        st.info(f"De cada 100 € que ingresa el Ayuntamiento, **{top.importe / tot * 100:.0f} €** vienen de «{top.nombre}».")
-    with c2:
-        st.subheader("A dónde va (por áreas)"); y = l[l.doc == "CF"][["nombre", "importe"]].sort_values("importe", ascending=False)
-        st.plotly_chart(px.pie(y, names="nombre", values="importe", hole=.4), use_container_width=True)
-        st.subheader("A dónde va (por tipo de gasto)")
-        st.dataframe(l[l.doc == "DE"][["nombre", "importe"]].sort_values("importe", ascending=False), hide_index=True)
-    st.subheader("Principales impuestos y tasas")
-    st.dataframe(l[l.doc == "IT"][["concepto", "importe"]].sort_values("importe", ascending=False), hide_index=True)
-    fuente(FUENTE_LIQ)
+    anios_liq = sorted(LIQ["any"].unique())
+    if not anios_liq:
+        pendiente("datos de liquidación", "ejecutar `python -m app.fetchers`")
+    else:
+        anio = st.select_slider("Año", anios_liq, value=ULT) if len(anios_liq) > 1 else anios_liq[0]
+        st.plotly_chart(sankey(anio), width="stretch")
+        l = LIQ[LIQ["any"] == anio]
+        c1, c2 = st.columns(2)
+        with c1:
+            st.subheader("De dónde viene"); x = l[l.doc == "IN"][["nombre", "importe"]].sort_values("importe", ascending=False)
+            st.plotly_chart(px.pie(x, names="nombre", values="importe", hole=.4), width="stretch")
+            tot = x.importe.sum()
+            if not x.empty and tot > 0:
+                top = x.iloc[0]
+                st.info(f"De cada 100 € que ingresa el Ayuntamiento, **{top.importe / tot * 100:.0f} €** vienen de «{top.nombre}».")
+        with c2:
+            st.subheader("A dónde va (por áreas)"); y = l[l.doc == "CF"][["nombre", "importe"]].sort_values("importe", ascending=False)
+            st.plotly_chart(px.pie(y, names="nombre", values="importe", hole=.4), width="stretch")
+            st.subheader("A dónde va (por tipo de gasto)")
+            st.dataframe(l[l.doc == "DE"][["nombre", "importe"]].sort_values("importe", ascending=False), hide_index=True)
+        st.subheader("Principales impuestos y tasas")
+        st.dataframe(l[l.doc == "IT"][["concepto", "importe"]].sort_values("importe", ascending=False), hide_index=True)
+        fuente(FUENTE_LIQ)
 
 elif pag == PAGINAS[2]:
     st.title("Presupuesto previsto vs. lo realmente ejecutado")
@@ -144,11 +150,14 @@ elif pag == PAGINAS[2]:
         if e.empty:
             pendiente("datos de ese año", "refrescar fetchers"); continue
         fig = go.Figure([go.Bar(name="Previsto", x=e.nombre, y=e.importe_inicial), go.Bar(name="Ejecutado", x=e.nombre, y=e.importe_ejecutado)])
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         st.dataframe(e[["nombre", "importe_inicial", "importe_ejecutado", "ejecucion_pct", "no_ejecutado"]].round(1), hide_index=True)
-    st.subheader(f"Presupuesto inicial {int(PRES['any'].max())} por áreas (programas)")
-    f = PRES[(PRES["any"] == PRES["any"].max()) & (PRES.partida == "D") & (PRES.clasif == "F") & (PRES.nivel == 2)]
-    st.plotly_chart(px.treemap(f, path=["concepto"], values="importe"), use_container_width=True)
+    if not PRES.empty:
+        ult_pres = int(PRES["any"].max())
+        st.subheader(f"Presupuesto inicial {ult_pres} por áreas (programas)")
+        f = PRES[(PRES["any"] == ult_pres) & (PRES.partida == "D") & (PRES.clasif == "F") & (PRES.nivel == 2)]
+        if not f.empty:
+            st.plotly_chart(px.treemap(f, path=["concepto"], values="importe"), width="stretch")
     pendiente("ejecución trimestral del año en curso", "el portal de transparencia solo enlaza fuera (estado 'solo_enlace'); pedirla por acceso a la información (Llei 19/2014 art. 18)")
     fuente("https://analisi.transparenciacatalunya.cat/d/4g9s-gzp6", FUENTE_LIQ)
 
@@ -160,13 +169,13 @@ elif pag == "👥 Personal (sueldos y formación)":
         pendiente("capítulo 1 por concepto", "ejecutar `python -m app.fetchers personal`")
     else:
         g = A.personal_grupos(pe)
-        st.plotly_chart(px.bar(g.loc[2016:], barmode="stack", labels={"value": "€", "any": "Año"}), use_container_width=True)
+        st.plotly_chart(px.bar(g[g.index >= 2016], barmode="stack", labels={"value": "€", "any": "Año"}), width="stretch")
         anio = st.selectbox("Año", sorted(g.index)[::-1])
-        st.dataframe(g.loc[anio].rename("previsto (€)").to_frame(), use_container_width=True)
+        st.dataframe(g.loc[anio].rename("previsto (€)").to_frame(), width="stretch")
         st.metric(f"Total personal previsto {anio}", E(g.loc[anio].sum()))
         f = A.formacion(pe)
         st.subheader("Formación del personal (concepto 160200)")
-        st.plotly_chart(px.line(f.loc[2016:], markers=True, labels={"value": "€", "any": "Año"}), use_container_width=True)
+        st.plotly_chart(px.line(f[f.index >= 2016], markers=True, labels={"value": "€", "any": "Año"}), width="stretch")
         if len(f) > 1 and f.iloc[-1] < 0.5 * f.iloc[-2]:
             st.warning(f"La formación baja de {E(f.iloc[-2])} a {E(f.iloc[-1])}.")
         st.dataframe(pe[(pe["any"] == anio) & (pe.nivel >= 3)][["codigo", "concepto", "importe"]], hide_index=True)
@@ -177,7 +186,7 @@ elif pag == "👥 Personal (sueldos y formación)":
 elif pag == PAGINAS[4]:
     st.title("Sobrantes: dinero que podría mejorar la vida en El Prat")
     st.latex(r"\text{Sobrante del año} = \text{Derechos reconocidos} - \text{Obligaciones reconocidas}")
-    st.plotly_chart(px.bar(TOT, x="any", y="saldo", labels={"saldo": "€", "any": "Año"}, title="Sobrante (o déficit) cada año"), use_container_width=True)
+    st.plotly_chart(px.bar(TOT, x="any", y="saldo", labels={"saldo": "€", "any": "Año"}, title="Sobrante (o déficit) cada año"), width="stretch")
     st.metric("Suma de sobrantes de los últimos 5 años", E(TOT.tail(5).saldo.sum()))
     st.caption("Aproximación al resultado presupuestario sin ajustes (no incluye desviaciones de financiación ni créditos financiados con remanente).")
     e = A.ejecucion(LIQ, PRES, ULT)
@@ -205,14 +214,16 @@ elif pag == PAGINAS[5]:
         pv = pd.DataFrame(tl["prevision"])
         fig.add_trace(go.Scatter(x=pv["any"], y=pv.prevision, name="Previsión", mode="markers+lines",
                                  error_y=dict(type="data", symmetric=False, array=pv.max95 - pv.prevision, arrayminus=pv.prevision - pv.min95)))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     a0, a1 = int(df["any"].min()), int(df["any"].max())
     c = st.columns(3)
     c[0].metric(f"Crecimiento anual compuesto {a0}-{a1}", f"{A.cagr(df[serie].iloc[0], df[serie].iloc[-1], a1 - a0) * 100:.1f} %")
     if tl:
         c[1].metric("Crecimiento por tendencia log-lineal", f"{tl['crecimiento_anual'] * 100:.1f} %/año", help=f"R² = {tl['r2']:.2f}")
-    if real.notna().sum() > 1:
-        rr = df.dropna(); c[2].metric("Crecimiento real (descontando inflación)", f"{A.cagr(rr.real.iloc[0], rr.real.iloc[-1], int(rr['any'].iloc[-1] - rr['any'].iloc[0])) * 100:.1f} %/año")
+    if real is not None and real.notna().sum() > 1:
+        rr = df.dropna()
+        if len(rr) > 1 and int(rr["any"].iloc[-1] - rr["any"].iloc[0]) > 0:
+            c[2].metric("Crecimiento real (descontando inflación)", f"{A.cagr(rr.real.iloc[0], rr.real.iloc[-1], int(rr['any'].iloc[-1] - rr['any'].iloc[0])) * 100:.1f} %/año")
     with st.expander("Fórmulas (explicadas)"):
         st.latex(r"\text{CAGR} = \left(\frac{V_{final}}{V_{inicial}}\right)^{1/n} - 1")
         st.latex(r"\text{Euros constantes} = \text{Euros del año} \times \frac{IPC_{base}}{IPC_{año}}")
@@ -220,7 +231,8 @@ elif pag == PAGINAS[5]:
         st.write("La previsión prolonga la tendencia log-lineal; la barra muestra el intervalo de predicción al 95 %. No es un presupuesto: solo indica hacia dónde va la serie si nada cambia.")
     st.subheader(f"Cambios inusuales por área en el último año (z-score)")
     z, ult = A.zscore_variaciones(LIQ)
-    st.dataframe(z.round(2)); st.caption(f"Variación {ult} frente al año anterior. |z| > 2 indica un cambio fuera de lo habitual para esa área.")
+    if not z.empty and ult is not None:
+        st.dataframe(z.round(2)); st.caption(f"Variación {ult} frente al año anterior. |z| > 2 indica un cambio fuera de lo habitual para esa área.")
     fuente(FUENTE_LIQ, "https://www.ine.es/consul/serie.do?s=IPC251852")
 
 elif pag == PAGINAS[6]:
@@ -228,12 +240,12 @@ elif pag == PAGINAS[6]:
     d = pd.DataFrame(AOC.get("endeutament", []))
     if not d.empty:
         d["deuda_por_hab"] = d.deute_viu_eur / d.cens
-        st.plotly_chart(px.bar(d, x="any", y="deute_viu_eur", title="Deuda viva (€)"), use_container_width=True)
-        st.plotly_chart(px.line(d, x="any", y="deuda_por_hab", title="Deuda por habitante (€)"), use_container_width=True)
+        st.plotly_chart(px.bar(d, x="any", y="deute_viu_eur", title="Deuda viva (€)"), width="stretch")
+        st.plotly_chart(px.line(d, x="any", y="deuda_por_hab", title="Deuda por habitante (€)"), width="stretch")
     p = pd.DataFrame(AOC.get("pmp", []))
     if not p.empty:
         fig = px.line(p, x="periode", y="pmp_dies", title="Periodo medio de pago a proveedores (días)"); fig.add_hline(y=30, line_dash="dash", annotation_text="Máximo legal 30 días")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     fuente("https://dadesobertes.seu-e.cat (datasets endeutament y PMP, CODI_ENS 816910007)")
 
 elif pag == PAGINAS[7]:
@@ -245,30 +257,35 @@ elif pag == PAGINAS[7]:
     else:
         org = st.multiselect("Órgano contratante", sorted(ag.organo.unique()), default=sorted(ag.organo.unique()))
         g = ag[ag.organo.isin(org)]
-        st.plotly_chart(px.bar(g.groupby(["any", "organo"], as_index=False).importe.sum(), x="any", y="importe", color="organo", title="Importe adjudicado por año"), use_container_width=True)
-        st.plotly_chart(px.bar(g.groupby(["any", "procedimiento"], as_index=False).n.sum(), x="any", y="n", color="procedimiento", title="Nº de contratos por procedimiento"), use_container_width=True)
+        st.plotly_chart(px.bar(g.groupby(["any", "organo"], as_index=False).importe.sum(), x="any", y="importe", color="organo", title="Importe adjudicado por año"), width="stretch")
+        st.plotly_chart(px.bar(g.groupby(["any", "procedimiento"], as_index=False).n.sum(), x="any", y="n", color="procedimiento", title="Nº de contratos por procedimiento"), width="stretch")
         st.subheader("Mayores adjudicatarios desde 2022 (solo empresas y entidades)")
         st.dataframe(pd.DataFrame(k["top_adjudicatarios_desde_2022"]).query("organo in @org"), hide_index=True)
         st.caption("Por protección de datos, los adjudicatarios que pueden ser personas físicas no se nombran; se agregan: " +
                    "; ".join(f"{o}: {v['n']} contratos, {E(v['importe'])}" for o, v in k.get("no_nombrados_desde_2022", {}).items()))
         det = A.contratos_detalle()
-        if not det.empty:
+        det_f = det[det.organo.isin(org)] if (not det.empty and org) else det.iloc[0:0]
+        if not det_f.empty:
             st.subheader("Contratos atípicos (2024 en adelante)")
             st.write("Se marcan por importe inusual dentro de su tipo (IQR y z-score sobre el logaritmo del importe) o contratos menores por encima de los umbrales de la LCSP. **Son indicios para revisar, no irregularidades probadas.**")
-            st.dataframe(A.anomalias_contratos(det)[["organo", "any", "expediente", "objeto", "procedimiento", "adjudicatario", "importe", "motivo"]].head(100), hide_index=True)
+            anom = A.anomalias_contratos(det_f)
+            st.dataframe(anom[["organo", "any", "expediente", "objeto", "procedimiento", "adjudicatario", "importe", "motivo"]].head(100), hide_index=True)
             st.subheader("Posible fraccionamiento de contratos menores")
-            st.dataframe(A.fraccionamiento(det).head(50), hide_index=True)
+            st.dataframe(A.fraccionamiento(det_f).head(50), hide_index=True)
             st.caption("Mismo órgano, misma empresa y mismo año: 3 o más contratos menores que suman más de 15.000 €. Puede tener explicaciones legítimas (servicios distintos).")
         fuente(k.get("dataset", ""), "https://contractaciopublica.cat")
 
 elif pag == PAGINAS[8]:
     st.title("Subvenciones y convenios")
-    s = pd.DataFrame([{"any": int(a), **v} for a, v in AOC.get("subvencions_per_any", {}).items()]).sort_values("any")
+    s = pd.DataFrame([{"any": int(a), **v} for a, v in AOC.get("subvencions_per_any", {}).items()])
     if not s.empty:
-        st.plotly_chart(px.bar(s, x="any", y="import_eur", hover_data=["n"], title="Subvenciones otorgadas (importe total, €)"), use_container_width=True)
+        s = s.sort_values("any")
+        st.plotly_chart(px.bar(s, x="any", y="import_eur", hover_data=["n"], title="Subvenciones otorgadas (importe total, €)"), width="stretch")
         st.dataframe(s, hide_index=True)
-    c = pd.DataFrame([{"any": int(a), "convenios": v if not isinstance(v, dict) else v.get("n")} for a, v in AOC.get("convenis_per_any", {}).items()]).sort_values("any")
-    st.plotly_chart(px.bar(c, x="any", y="convenios", title="Convenios registrados por año"), use_container_width=True)
+    c = pd.DataFrame([{"any": int(a), "convenios": v if not isinstance(v, dict) else v.get("n")} for a, v in AOC.get("convenis_per_any", {}).items()])
+    if not c.empty:
+        c = c.sort_values("any")
+        st.plotly_chart(px.bar(c, x="any", y="convenios", title="Convenios registrados por año"), width="stretch")
     st.caption("Solo agregados: no se muestran beneficiarios (pueden ser personas físicas).")
     pendiente("ejecución de los convenios (qué se ha cumplido y pagado)", "la página del portal está 'sin_documentos'; pedirla por acceso a la información (Llei 19/2014 art. 8.1.b y 18)")
     fuente("https://dadesobertes.seu-e.cat (subvencions, convenis; CODI_ENS 816910007)")
@@ -281,10 +298,10 @@ elif pag == PAGINAS[9]:
         pob = TOT.set_index("any").poblacion.get(u)
         x["coste_por_hab"] = x.coste / pob if pob else None
         st.subheader(f"Coste efectivo de cada servicio ({u})")
-        st.plotly_chart(px.bar(x, x="coste", y="servicio", orientation="h", hover_data=["gestion"]), use_container_width=True)
+        st.plotly_chart(px.bar(x, x="coste", y="servicio", orientation="h", hover_data=["gestion"]), width="stretch")
         st.dataframe(x[["servicio", "gestion", "coste", "coste_por_hab"]].round(2), hide_index=True)
         sv = st.selectbox("Evolución de un servicio", sorted(cs.servicio.unique()))
-        st.plotly_chart(px.line(cs[cs.servicio == sv], x="any", y="coste"), use_container_width=True)
+        st.plotly_chart(px.line(cs[cs.servicio == sv], x="any", y="coste"), width="stretch")
         st.caption("Coste 0 = servicio prestado por otra administración o empresa municipal (p. ej. agua: Aigües del Prat).")
     st.subheader("Indicadores de innovación y tiempos de servicio")
     kpis = pd.DataFrame([
@@ -311,7 +328,7 @@ elif pag == PAGINAS[10]:
     k = pd.DataFrame((A.cargar("contractes") or {}).get("agregado", []))
     if not k.empty:
         st.subheader("Contratación de cada ente")
-        st.plotly_chart(px.bar(k.groupby(["any", "organo"], as_index=False).importe.sum(), x="any", y="importe", color="organo"), use_container_width=True)
+        st.plotly_chart(px.bar(k.groupby(["any", "organo"], as_index=False).importe.sum(), x="any", y="importe", color="organo"), width="stretch")
     pendiente("cuentas anuales, plantilla y retribuciones de Prat Espais, Aigües del Prat y El Prat Comunicació", "Registro Mercantil (cuentas depositadas) y portal de transparencia de cada sociedad; si no constan, acceso a la información (Llei 19/2014 art. 3.1.b)")
     fuente("https://analisi.transparenciacatalunya.cat/d/7fnj-etev", "https://analisi.transparenciacatalunya.cat/d/hb6v-jcbf")
 
@@ -320,13 +337,14 @@ elif pag == PAGINAS[11]:
     inv = LIQ[(LIQ.doc == "DE") & (LIQ.codigo.astype(str) == "6")]
     pi = PRES[(PRES.partida == "D") & (PRES.clasif == "E") & (PRES.nivel == 1) & (PRES.codigo == "6")]
     fig = go.Figure([go.Bar(name="Inversión prevista (inicial)", x=pi["any"], y=pi.importe), go.Bar(name="Inversión ejecutada", x=inv["any"], y=inv.importe)])
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.caption("Capítulo 6 'Inversiones reales'. Si lo ejecutado es menor que lo previsto, hay obras retrasadas o anuladas.")
     if not pi.empty:
         st.metric(f"Inversión prevista en {int(pi['any'].max())}", E(pi[pi['any'] == pi['any'].max()].importe.sum()))
-    p26 = PRES[(PRES["any"] == PRES["any"].max()) & (PRES.partida == "I") & (PRES.nivel == 1) & (PRES.codigo == "9")]
-    if not p26.empty:
-        st.info(f"El presupuesto {int(PRES['any'].max())} prevé {E(p26.importe.sum())} de ingresos por nuevos préstamos (capítulo 9 de ingresos).")
+    if not PRES.empty:
+        p26 = PRES[(PRES["any"] == PRES["any"].max()) & (PRES.partida == "I") & (PRES.nivel == 1) & (PRES.codigo == "9")]
+        if not p26.empty:
+            st.info(f"El presupuesto {int(PRES['any'].max())} prevé {E(p26.importe.sum())} de ingresos por nuevos préstamos (capítulo 9 de ingresos).")
     pendiente("Plan de Actuación Municipal (PAM), plan de inversiones plurianual y proyectos urbanísticos (p. ej. Mas Blau, Eixample Nord) con importes y plazos",
               "documentos del PAM y anexo de inversiones del presupuesto en seu-e.cat; planeamiento en el Registre de Planejament Urbanístic de Catalunya (RPUC); "
               "si faltan, acceso a la información. Se añadirán cuando se verifiquen sus URL oficiales.")
@@ -342,17 +360,18 @@ elif pag == PAGINAS[12]:
         c = st.columns(2)
         c[0].metric(f"IBI urbano {ibi['anyo']}: recibos", f"{ibi['urbana']['Recibos']:,.0f}".replace(",", "."), E(ibi['urbana']['Cuota líquida']))
         c[1].metric(f"IBI bienes especiales (aeropuerto, puerto...) {ibi['anyo']}", f"{ibi['bice']['Recibos']:,.0f} recibos", E(ibi['bice']['Cuota líquida']))
-        st.write(f"Recibo medio urbano: **{E(ibi['urbana']['Cuota líquida'] / ibi['urbana']['Recibos'])}** (cuota líquida / recibos).")
+        if ibi["urbana"].get("Recibos", 0) > 0:
+            st.write(f"Recibo medio urbano: **{E(ibi['urbana']['Cuota líquida'] / ibi['urbana']['Recibos'])}** (cuota líquida / recibos).")
         fuente(ibi.get("fuente", ""))
     it = LIQ[(LIQ.doc == "IT")]
-    st.plotly_chart(px.line(it, x="any", y="importe", color="concepto", title="Recaudación por impuesto/tasa (derechos reconocidos)"), use_container_width=True)
+    st.plotly_chart(px.line(it, x="any", y="importe", color="concepto", title="Recaudación por impuesto/tasa (derechos reconocidos)"), width="stretch")
     st.info("La revisión catastral es de 1997: los valores catastrales están muy desactualizados, lo que condiciona el tipo del IBI.")
     fuente(FUENTE_LIQ, "https://www.catastro.hacienda.gob.es/es-ES/estadisticas.html")
 
 elif pag == PAGINAS[13]:
     st.title("Transparencia: ¿publica el Ayuntamiento lo que la ley le obliga?")
     inv = A.inventario()
-    r = inv["resumen_checklist"]; st.plotly_chart(px.pie(names=list(r), values=list(r.values()), hole=.4), use_container_width=True)
+    r = inv["resumen_checklist"]; st.plotly_chart(px.pie(names=list(r), values=list(r.values()), hole=.4), width="stretch")
     df = pd.DataFrame(inv["checklist"])
     est = st.multiselect("Estado", sorted(df.estado.unique()), default=sorted(df.estado.unique()))
     st.dataframe(df[df.estado.isin(est)][["obligacion", "estado", "base_legal", "fecha", "nota", "url"]], hide_index=True)
