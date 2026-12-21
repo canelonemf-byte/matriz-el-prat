@@ -1,0 +1,10 @@
+{
+ "anterior": "2026-12-08",
+ "cambios": [
+  {
+   "campo": "contratos_unicos_2024_mas",
+   "antes": 4659,
+   "ahora": 4663
+  }
+ ]
+}

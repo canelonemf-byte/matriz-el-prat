@@ -64,16 +64,16 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "1. OBRES",
-   "n": 18,
-   "importe": 34540.22
+   "n": 8,
+   "importe": 8062.22
   },
   {
    "organo": "El Prat Comunicació, SL",
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "5. SERVEIS",
-   "n": 6,
-   "importe": 20608.0
+   "n": 2,
+   "importe": 6688.0
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -128,16 +128,16 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "5. SERVEIS",
-   "n": 26,
-   "importe": 71064.54
+   "n": 24,
+   "importe": 68364.54
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
    "any": 2026,
    "procedimiento": "Negociat sense publicitat",
    "tipo": "5. SERVEIS",
-   "n": 15,
-   "importe": 258803.17
+   "n": 16,
+   "importe": 267833.17
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -168,8 +168,8 @@
    "any": 2021,
    "procedimiento": "Basat en acord marc",
    "tipo": "5. SERVEIS",
-   "n": 27,
-   "importe": 416144.68
+   "n": 8,
+   "importe": 202039.11
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -216,8 +216,8 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "3. SUBMINISTRAMENTS",
-   "n": 20,
-   "importe": 15402.26
+   "n": 10,
+   "importe": 11447.82
   },
   {
    "organo": "Aigües del Prat, S.A.",
@@ -256,8 +256,8 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "5. SERVEIS",
-   "n": 249,
-   "importe": 911798.18
+   "n": 69,
+   "importe": 266951.52
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -336,8 +336,8 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "5. SERVEIS",
-   "n": 56,
-   "importe": 76687.62
+   "n": 26,
+   "importe": 54037.3
   },
   {
    "organo": "Aigües del Prat, S.A.",
@@ -560,16 +560,16 @@
    "any": 2021,
    "procedimiento": "Obert",
    "tipo": "1. OBRES",
-   "n": 16,
-   "importe": 3544090.22
+   "n": 11,
+   "importe": 3059375.16
   },
   {
    "organo": "Aigües del Prat, S.A.",
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "1. OBRES",
-   "n": 10,
-   "importe": 52231.12
+   "n": 6,
+   "importe": 39597.12
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -680,8 +680,8 @@
    "any": 2025,
    "procedimiento": "Obert",
    "tipo": "5. SERVEIS",
-   "n": 11,
-   "importe": 397392.87
+   "n": 12,
+   "importe": 680314.87
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -1120,8 +1120,8 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "3. SUBMINISTRAMENTS",
-   "n": 82,
-   "importe": 123399.74
+   "n": 32,
+   "importe": 48357.4
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -1200,8 +1200,8 @@
    "any": 2026,
    "procedimiento": "Obert",
    "tipo": "5. SERVEIS",
-   "n": 5,
-   "importe": 72850.0
+   "n": 7,
+   "importe": 370647.0
   },
   {
    "organo": "El Prat Comunicació, SL",
@@ -1360,8 +1360,16 @@
    "any": 2021,
    "procedimiento": "Menor",
    "tipo": "3. SUBMINISTRAMENTS",
-   "n": 103,
-   "importe": 251179.83
+   "n": 26,
+   "importe": 83860.0
+  },
+  {
+   "organo": "Aigües del Prat, S.A.",
+   "any": 2026,
+   "procedimiento": "Basat en acord marc",
+   "tipo": "5. SERVEIS",
+   "n": 1,
+   "importe": 29402.03
   },
   {
    "organo": "Prat Espais, SLU",
@@ -1412,6 +1420,14 @@
    "importe": 102121.6
   },
   {
+   "organo": "Prat Espais, SLU",
+   "any": 2026,
+   "procedimiento": "Negociat sense publicitat",
+   "tipo": "5. SERVEIS",
+   "n": 1,
+   "importe": 24772.64
+  },
+  {
    "organo": "Ajuntament del Prat de Llobregat",
    "any": 2021,
    "procedimiento": "Basat en acord marc",
@@ -1440,8 +1456,8 @@
    "any": 2021,
    "procedimiento": "Obert",
    "tipo": "3. SUBMINISTRAMENTS",
-   "n": 30,
-   "importe": 728635.48
+   "n": 22,
+   "importe": 274374.2
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -1552,8 +1568,8 @@
    "any": 2018,
    "procedimiento": "Obert",
    "tipo": "5. SERVEIS",
-   "n": 34,
-   "importe": 24958850.1
+   "n": 33,
+   "importe": 24917450.1
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -1632,8 +1648,8 @@
    "any": 2020,
    "procedimiento": "Obert",
    "tipo": "5. SERVEIS",
-   "n": 45,
-   "importe": 5574745.64
+   "n": 44,
+   "importe": 5554045.64
   },
   {
    "organo": "Prat Espais, SLU",
@@ -1750,8 +1766,8 @@
   {
    "organo": "Prat Espais, SLU",
    "adjudicatario": "BARNA PORTERS SEGURETAT, S.L.-BARNA PORTERS, S.L",
-   "n": 2,
-   "importe": 1838812.0
+   "n": 4,
+   "importe": 2404656.0
   },
   {
    "organo": "Ajuntament del Prat de Llobregat",
@@ -2556,10 +2572,10 @@
    "importe": 882313.6799999999
   },
   "Aigües del Prat, S.A.": {
-   "n": 597,
-   "importe": 616470.2599999999
+   "n": 600,
+   "importe": 691932.2499999999
   }
  },
- "fecha_consulta": "2026-12-07",
+ "fecha_consulta": "2026-12-21",
  "url_consulta": "https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24query=SELECT+organisme_contractant%2Cexercici%2Cprocediment_adjudicacio%2Ctipus_contracte%2Ccount%28%2A%29+as+n%2Csum%28import_adjudicacio%29+as+importe+WHERE+organisme_contractant+in%28%27Ajuntament+del+Prat+de+Llobregat%27%2C%27Prat+Espais%2C+SLU%27%2C%27Aig%C3%BCes+del+Prat%2C+S.A.%27%2C%27El+Prat+Comunicaci%C3%B3%2C+SL%27%29+GROUP+BY+organisme_contractant%2Cexercici%2Cprocediment_adjudicacio%2Ctipus_contracte+LIMIT+50000"
 }

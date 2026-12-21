@@ -1,0 +1,10 @@
+{
+ "anterior": "2026-12-15",
+ "cambios": [
+  {
+   "campo": "alertas",
+   "antes": 30,
+   "ahora": 26
+  }
+ ]
+}
