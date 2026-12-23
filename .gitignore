@@ -13,3 +13,6 @@ secrets*
 reports/*.xlsx
 reports/matriz_el_prat.xlsx
 data/
+
+# Copias de respaldo locales (.bak)
+*.bak_*
