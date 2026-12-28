@@ -1,0 +1,10 @@
+{
+ "anterior": "2026-12-22",
+ "cambios": [
+  {
+   "campo": "contratos_a_revisar",
+   "antes": 85,
+   "ahora": 84
+  }
+ ]
+}

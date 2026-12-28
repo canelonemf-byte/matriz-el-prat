@@ -12,33 +12,33 @@
   sha256: 19145e1c0f201b396bbfe93d9c52f848088da62ed60a460c8fa7584008d33c9e
 - archivo: data/fuentes/app/liquidacio.json
   url: https://analisi.transparenciacatalunya.cat/resource/ytva-5kp3.json?%24query=SELECT+any%2Ccodi_document%2Ccodi_estructura%2Cdesc_estructura%2Cimport%2Ceuros_habitant+WHERE+codi_ens%3D%270816910007%27+ORDER+BY+any+LIMIT+5000
-  fecha_consulta: '2026-12-21'
-  sha256: 94b5a6d04fcd4c8f2270131ea5c6c49b1fc3e81f93613156a4bc45ed3c317352
+  fecha_consulta: '2026-12-28'
+  sha256: 16ac2f6ab90da8868338aa3b3065146799a9500d4cb435f45cb9fb1a114e2add
 - archivo: data/fuentes/app/pressupost.json
   url: https://analisi.transparenciacatalunya.cat/resource/4g9s-gzp6.json?%24query=SELECT+any_exercici%2Ctipus_partida%2Ctipus_classif%2Cnivell%2Cestructura%2Cdescripcio%2Cimport+WHERE+codi_ens%3D%27816910007%27+AND+nivell+in%28%271%27%2C%272%27%29+ORDER+BY+any_exercici+LIMIT+20000
-  fecha_consulta: '2026-12-21'
-  sha256: 1463f3e31ee541099fbefa8a7ffcc9322f148b899a0bf8bfe2bf70324bd9e15a
+  fecha_consulta: '2026-12-28'
+  sha256: a487460a83451714bcf65b676eb09162c5f51d215b71b2ba85e9742684d59a63
 - archivo: data/fuentes/app/cost_serveis.json
   url: https://analisi.transparenciacatalunya.cat/resource/7e8k-3vki.json?%24query=SELECT+any%2Cdescripcio_servei%2Ctipus_gestio%2Ccost_efectiu+WHERE+codi_ens%3D%27816910007%27+ORDER+BY+any+LIMIT+5000
-  fecha_consulta: '2026-12-21'
-  sha256: 08d4a551b01f3a2ae15d92863050a644c30d64e1da5c7776bbea3cd2c3c4875f
+  fecha_consulta: '2026-12-28'
+  sha256: 49f7a3e81df8acc0064d8ff7a5829e35048b7d4c8dcc402efb46cb18d63df230
 - archivo: data/fuentes/app/ens.json
   url: https://analisi.transparenciacatalunya.cat/resource/7fnj-etev.json?%24query=SELECT+%2A+WHERE+codiensmatriu%3D%270816910007%27+OR+codi10%3D%270816910007%27+ORDER+BY+any+LIMIT+5000
-  fecha_consulta: '2026-12-21'
-  sha256: 88c66d28037f71ad722705583006447ae0961aea98a35a9944e503987ce1f27f
+  fecha_consulta: '2026-12-28'
+  sha256: 7a9d13b1ae78312fdbd4e1d4a1786ebc3f3a9559c6f2f0699c7c7af92a405803
 - archivo: data/fuentes/app/contractes.json
   url: https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24query=SELECT+organisme_contractant%2Cexercici%2Cprocediment_adjudicacio%2Ctipus_contracte%2Ccount%28%2A%29+as+n%2Csum%28import_adjudicacio%29+as+importe+WHERE+organisme_contractant+in%28%27Ajuntament+del+Prat+de+Llobregat%27%2C%27Prat+Espais%2C+SLU%27%2C%27Aig%C3%BCes+del+Prat%2C+S.A.%27%2C%27El+Prat+Comunicaci%C3%B3%2C+SL%27%29+GROUP+BY+organisme_contractant%2Cexercici%2Cprocediment_adjudicacio%2Ctipus_contracte+LIMIT+50000
-  fecha_consulta: '2026-12-21'
-  sha256: cef7b12b531ff1d12bfcbad09893fd7e0554671de5263221d7555b8015c5d390
+  fecha_consulta: '2026-12-28'
+  sha256: 8c1d06adf5f14b71223c9a15bb968337de65f5ad93ffe9e214e03dd23d2fa02e
 - archivo: data/fuentes/app/contractes_detall.json
   url: https://analisi.transparenciacatalunya.cat/resource/hb6v-jcbf.json?%24query=SELECT+organisme_contractant%2Cexercici%2Ccodi_expedient%2Cdescripcio_expedient%2Cprocediment_adjudicacio%2Ctipus_contracte%2Cadjudicatari%2Cimport_adjudicacio%2Cdata_adjudicacio+WHERE+organisme_contractant+in%28%27Ajuntament+del+Prat+de+Llobregat%27%2C%27Prat+Espais%2C+SLU%27%2C%27Aig%C3%BCes+del+Prat%2C+S.A.%27%2C%27El+Prat+Comunicaci%C3%B3%2C+SL%27%29+AND+exercici%3E%3D%272024%27+LIMIT+20000
-  fecha_consulta: '2026-12-21'
-  sha256: f855975c264e1130111b3d366754220092aeb301da3c2c0a31acd968da4977c7
+  fecha_consulta: '2026-12-28'
+  sha256: 54b817220f1e8208cec5f17957aec028fc461d50b3b009d1fd7245ef9c37856f
 - archivo: data/fuentes/app/ipc.json
   url: https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IPC251852?nult=240
-  fecha_consulta: '2026-12-21'
-  sha256: 156318ce932fdbc96960e0872d66e0cc864dbfa4e6992f3982ba10bb7b832bf1
+  fecha_consulta: '2026-12-28'
+  sha256: 22c0bf0d3432f69ef8594cd33f558ab1f38ad3453954011febb10a968f5d3830
 - archivo: data/fuentes/app/personal.json
   url: https://analisi.transparenciacatalunya.cat/resource/4g9s-gzp6.json?%24query=SELECT+any_exercici%2Cnivell%2Cestructura%2Cdescripcio%2Cimport+WHERE+codi_ens%3D%27816910007%27+AND+tipus_partida%3D%27D%27+AND+tipus_classif%3D%27E%27+AND+starts_with%28estructura%2C%271%27%29+AND+nivell+in%28%272%27%2C%273%27%2C%274%27%29+ORDER+BY+any_exercici%2Cestructura+LIMIT+5000
-  fecha_consulta: '2026-12-21'
-  sha256: 45c4377963b3bf9efc0326638b0032183d0865030ad16d77c35a448d684571ba
+  fecha_consulta: '2026-12-28'
+  sha256: f7a8906fb05f4fa2d0425bbd9e47e0757643ff7badf649d35bf7b0a332366114

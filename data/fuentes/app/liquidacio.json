@@ -3708,6 +3708,6 @@
    "eur_hab": 388.85
   }
  ],
- "fecha_consulta": "2026-12-21",
+ "fecha_consulta": "2026-12-28",
  "url_consulta": "https://analisi.transparenciacatalunya.cat/resource/ytva-5kp3.json?%24query=SELECT+any%2Ccodi_document%2Ccodi_estructura%2Cdesc_estructura%2Cimport%2Ceuros_habitant+WHERE+codi_ens%3D%270816910007%27+ORDER+BY+any+LIMIT+5000"
 }
