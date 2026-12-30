@@ -1,5 +1,12 @@
 # matriz_el_prat
 
+> **Aviso: proyecto NO oficial.** Matriz El Prat es una plataforma ciudadana no oficial de ideas y transparencia municipal. **No es oficial y no está vinculado, patrocinado ni respaldado por el Ayuntamiento de El Prat de Llobregat.** Las propuestas de este repositorio son iniciativas ciudadanas, no acuerdos ni documentos municipales.
+>
+> **Autoría:** Lázaro López Paz con asistencia IA.
+>
+> **Contador Maestro:** registro unificado de propuestas en [`contador_maestro.json`](contador_maestro.json). Las cifras contradictorias se señalan y no se sustituyen por un valor elegido.
+
+
 Sistema multi-agente de auditoría ciudadana y gobernanza municipal del Prat de Llobregat (Barcelona, España).
 Autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España (ORCID 0000-0001-8601-1963), con asistencia de IA. Licencia: MIT (código) y CC BY 4.0 (documentos); ver «Licencia».
 
