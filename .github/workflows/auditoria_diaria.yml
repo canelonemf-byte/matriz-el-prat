@@ -4,21 +4,11 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'proyecto_matriz_v1_7_2/**'
-      - '.github/workflows/auditoria_diaria.yml'
   schedule:
     # Cron en UTC (0 8 * * * = 08:00 UTC; en El Prat/Madrid: 09:00 en invierno, 10:00 en verano)
     - cron: '0 8 * * *'
   pull_request:
-    paths:
-      - 'proyecto_matriz_v1_7_2/**'
-      - '.github/workflows/auditoria_diaria.yml'
   workflow_dispatch:
-
-defaults:
-  run:
-    working-directory: proyecto_matriz_v1_7_2
 
 permissions:
   contents: read
@@ -28,21 +18,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Clonar el Repositorio
+      - name: Clonar el repositorio
         uses: actions/checkout@v4
 
-      - name: 🐍 Configurar entorno Python
+      - name: Configurar entorno Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.11'
           cache: 'pip'
-          cache-dependency-path: proyecto_matriz_v1_7_2/requirements.txt
+          cache-dependency-path: requirements.txt
 
-      - name: 📦 Instalar Dependencias
+      - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: 🔍 Ejecutar Diagnóstico y Auditoría Diaria
+      - name: Ejecutar el ciclo canónico de matriz_el_prat
+        env:
+          MATRIZ_DB: ${{ runner.temp }}/matriz_el_prat.sqlite
         run: |
-          python el_prat_multi_agent_system.py
+          python -m matriz_el_prat ciclo > ciclo.json
+          python - <<'PY'
+          import json
+          d = json.load(open("ciclo.json", encoding="utf-8"))
+          estados = {}
+          for agente in d.get("agentes", {}).values():
+              for sub in agente.get("subagentes", []):
+                  estados[sub.get("estado", "?")] = estados.get(sub.get("estado", "?"), 0) + 1
+          print("ciclo canónico ejecutado; estados de subagentes:", estados)
+          print("almacén:", d.get("almacen"))
+          PY
+
+      - name: Tests del código canónico
+        run: python -m pytest -q

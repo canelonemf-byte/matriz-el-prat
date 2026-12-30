@@ -1,0 +1,955 @@
+{
+  "llp": "1.0",
+  "nombre": "Contador Maestro",
+  "proyecto": "Matriz El Prat",
+  "autoria": "Lázaro López Paz con asistencia IA",
+  "actualizado": "2026-12-30T22:22:17+02:00",
+  "caracter": "no_oficial",
+  "aviso": "Proyecto ciudadano NO oficial, sin vinculación con el Ayuntamiento de El Prat de Llobregat. Este archivo unifica registros de propuestas ciudadanas; no es un registro municipal.",
+  "criterio": "Se unen y deduplican por id de propuesta. No se elige un valor cuando las fuentes se contradicen. Lo no confirmado queda como PENDIENTE DE VERIFICACIÓN.",
+  "fuentes": {
+    "catalogo": {
+      "nombre": "catalogo_mejoras.yaml (repo canónico)",
+      "url": "https://github.com/canelonemf-byte/matriz-el-prat/blob/main/catalogo_mejoras.yaml",
+      "propuestas": 6
+    },
+    "jsonl": {
+      "nombre": "llp_propuestas_el_prat.jsonl (Drive)",
+      "url": "https://drive.google.com/file/d/19hMyNa69KEGKafwFu-ezDFlZLcaJeEH4/view",
+      "propuestas": 9
+    },
+    "v160": {
+      "nombre": "base_datos_master_mejoras_el_prat.json v1.6.0 (Drive)",
+      "url": "https://drive.google.com/file/d/1i1bpM6zVAVxtyiId1Gd2GVbougwthfJs/view",
+      "propuestas": 12
+    },
+    "v172": {
+      "nombre": "proyecto_matriz_v1_7_2/base_datos_master_mejoras_el_prat.json v1.7.2 (repo, copia histórica)",
+      "url": "https://github.com/canelonemf-byte/matriz-el-prat/blob/main/proyecto_matriz_v1_7_2/base_datos_master_mejoras_el_prat.json",
+      "propuestas": 12
+    }
+  },
+  "totales": {
+    "propuestas_unicas": 12,
+    "por_fuente": {
+      "catalogo": {
+        "propuestas": 6,
+        "suma_impactos_declarados_eur": -51800000,
+        "ingresos_declarados_eur": 6100000,
+        "gastos_declarados_eur": -57900000
+      },
+      "jsonl": {
+        "propuestas": 9,
+        "suma_impactos_declarados_eur": -51200000,
+        "ingresos_declarados_eur": 6700000,
+        "gastos_declarados_eur": -57900000
+      },
+      "v160": {
+        "propuestas": 12,
+        "suma_impactos_declarados_eur": -53700000,
+        "ingresos_declarados_eur": 6700000,
+        "gastos_declarados_eur": -60400000
+      },
+      "v172": {
+        "propuestas": 12,
+        "suma_impactos_declarados_eur": -53700000,
+        "ingresos_declarados_eur": 6700000,
+        "gastos_declarados_eur": -60400000
+      }
+    },
+    "iniciativas_registradas": 11,
+    "iniciativas_ids_unicos_tras_sufijo": 11,
+    "propuestas_con_importe_contradictorio": [
+      "PRAT-COM-001"
+    ],
+    "nota": "La suma de la unión solo incluye propuestas cuyo importe declarado coincide entre sus fuentes. No es un saldo oficial ni un valor elegido entre cifras contradictorias. Los totales por fuente suman los impactos declarados tal como aparecen, incluidos los marcados como incorrectos o no verificados. PRAT-COM-001 queda fuera de cualquier suma única porque su importe está contradicho (-550.000 € frente a -700.000 €).",
+    "suma_union_solo_importes_no_contradichos_eur": -59100000
+  },
+  "propuestas": [
+    {
+      "id": "PRAT-FIS-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+        "jsonl": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+        "v160": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+        "v172": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        -2700000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "Impacto -2,7 M€: no_verificado. exige una base liquidable afectada de ~1.930 M€ (2,7 M€ / 0,1399 %); falta padrón IBI o estadística catastral",
+        "KPI declarado: incorrecto. incoherente con -2,7 M€: 28.000 × 280-540 € = 7,8-15,1 M€; con 2,7 M€ salen ~96 €/familia. Un ahorro de 280-540 € con Δ0,1399 % requiere base liquidable de 200.000-386.000 € por vivienda"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+          "impacto_presupuestario_eur": -2700000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 72 del TRLRHL",
+          "beneficiarios_kpi": "Ahorro directo de 280 € a 540 €/año para ~28.000 familias"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+          "impacto_presupuestario_eur": -2700000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 72 del TRLRHL",
+          "beneficiarios_kpi": "Ahorro directo de 280 € a 540 €/año para ~28.000 familias",
+          "verificacion_jsonl": {
+            "estado": "discrepancia",
+            "nota": "El tipo 0,48 % está dentro del rango legal. El tipo actual (0,62 %) no está verificado. El KPI (280-540 € × 28.000 familias = 7,8-15,1 M€/año) no coincide con el impacto de -2,7 M€."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+          "impacto_presupuestario_eur": -2700000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 72 del TRLRHL",
+          "beneficiarios_kpi": "Ahorro directo de 280 € a 540 €/año para ~28.000 familias"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Rebaja IBI Urbano Residencial del 0,62% al 0,48%",
+          "impacto_presupuestario_eur": -2700000,
+          "estado_declarado": "Propuesta ciudadana",
+          "fundamento_legal": "Art. 72 del TRLRHL",
+          "beneficiarios_kpi": "Ahorro = 0,14% del valor catastral (p. ej. 126 €/año con 90.000 €; 280–540 €/año con 200.000–386.000 €) para ~28.000 familias",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-FIS-002",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+        "jsonl": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+        "v160": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+        "v172": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        6100000
+      ],
+      "estado_cifra": "contradicha",
+      "notas": [
+        "no hay ingreso adicional posible por esta vía con el tipo ya en el máximo"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+          "impacto_presupuestario_eur": 6100000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 72.1 del TRLRHL",
+          "beneficiarios_kpi": "Compensación de ingresos tributarios no residenciales"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+          "impacto_presupuestario_eur": 6100000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 72.1 del TRLRHL",
+          "beneficiarios_kpi": "Compensación de ingresos tributarios no residenciales",
+          "verificacion_jsonl": {
+            "estado": "discrepancia",
+            "nota": "El 1,30 % es el máximo legal, pero el término correcto es BICE (apartado 2 del art. 72, no el 72.1) y se trata de un tipo de gravamen, no de un recargo. Una nota municipal de 2024 indica que AENA y Puerto ya pagan el máximo: el ingreso podría no ser nuevo. 2026 y los 6,1 M€ no están verificados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+          "impacto_presupuestario_eur": 6100000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 72.1 del TRLRHL",
+          "beneficiarios_kpi": "Compensación de ingresos tributarios no residenciales"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Recargo IBI BICS al 1,30% para AENA y Puerto de Barcelona",
+          "impacto_presupuestario_eur": 6100000,
+          "estado_declarado": "Propuesta ciudadana",
+          "fundamento_legal": "Art. 72.2 del TRLRHL",
+          "beneficiarios_kpi": "Compensación de ingresos tributarios no residenciales",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-ECO-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+        "jsonl": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+        "v160": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+        "v172": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        -1200000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "Impacto -1,2 M€: no_verificado. falta la OF 26 2026, el coste del servicio y la recaudación; el Excel lo deja en 0"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+          "impacto_presupuestario_eur": -1200000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 11.3 de la Ley 7/2022 de Residuos",
+          "beneficiarios_kpi": "Devolución de ahorro de cánones a familias recicladoras"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+          "impacto_presupuestario_eur": -1200000,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 11.3 de la Ley 7/2022 de Residuos",
+          "beneficiarios_kpi": "Devolución de ahorro de cánones a familias recicladoras",
+          "verificacion_jsonl": {
+            "estado": "discrepancia",
+            "nota": "Según la nota municipal de 2024, la bonificación vigente para 2025 llega hasta el 50 %, no al 40 %. El art. 11.3 de la Ley 7/2022 y los -1,2 M€ no están verificados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+          "impacto_presupuestario_eur": -1200000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 11.3 de la Ley 7/2022 de Residuos",
+          "beneficiarios_kpi": "Devolución de ahorro de cánones a familias recicladoras"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Bonificación del 40% Tasa de Residuos por Pago por Generación (PxG)",
+          "impacto_presupuestario_eur": -1200000,
+          "estado_declarado": "Propuesta ciudadana",
+          "fundamento_legal": "Art. 11.3 de la Ley 7/2022 de Residuos",
+          "beneficiarios_kpi": "Devolución de ahorro de cánones a familias recicladoras",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-URB-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+        "jsonl": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+        "v160": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+        "v172": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        0
+      ],
+      "estado_cifra": "contradicha",
+      "notas": [
+        "una exención reduce ingresos de la tasa (OF 23); el Excel lo marca 'pendiente de estudio'"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 25.2.g de la LBRL",
+          "beneficiarios_kpi": "Gratuidad de estacionamiento para trabajadores locales"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta Oficial Pleno",
+          "fundamento_legal": "Art. 25.2.g de la LBRL",
+          "beneficiarios_kpi": "Gratuidad de estacionamiento para trabajadores locales",
+          "verificacion_jsonl": {
+            "estado": "no_verificado",
+            "nota": "El art. 25.2.g de la LBRL no está comprobado. La tarifa de 8 € en la zona naranja la ha confirmado el usuario, pero no está verificada por fuente oficial."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 25.2.g de la LBRL",
+          "beneficiarios_kpi": "Gratuidad de estacionamiento para trabajadores locales"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Tarjeta de Movilidad Laboral Mas Blau (Exención 100% de pago)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta ciudadana",
+          "fundamento_legal": "Art. 25.2.g de la LBRL",
+          "beneficiarios_kpi": "Gratuidad de estacionamiento para trabajadores locales",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-VIV-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+        "jsonl": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+        "v160": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+        "v172": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        -54000000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "signo distinto en el JSON (-) y en la hoja de Drive (+); equivale a 36.000 €/vivienda, sin desglose de suelo ni financiación"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+          "impacto_presupuestario_eur": -54000000,
+          "estado_declarado": "En diseño técnico",
+          "fundamento_legal": "Patrimonio Municipal de Suelo y Vivienda (PMSV)",
+          "beneficiarios_kpi": "Alquileres protegidos topados al 20% del salario medio"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+          "impacto_presupuestario_eur": -54000000,
+          "estado_declarado": "En diseño técnico",
+          "fundamento_legal": "Patrimonio Municipal de Suelo y Vivienda (PMSV)",
+          "beneficiarios_kpi": "Alquileres protegidos topados al 20% del salario medio",
+          "verificacion_jsonl": {
+            "estado": "no_verificado",
+            "nota": "Las 1.500 viviendas, los 54 M€ y la base del PMSV no están verificados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+          "impacto_presupuestario_eur": -54000000,
+          "estado_declarado": "Idea Técnica Independiente",
+          "fundamento_legal": "Patrimonio Municipal de Suelo y Vivienda (PMSV)",
+          "beneficiarios_kpi": "Alquileres protegidos topados al 20% del salario medio"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Plan 1.500 VPO Alquiler Asequible en Eixample Sud y ARE",
+          "impacto_presupuestario_eur": -54000000,
+          "estado_declarado": "En diseño técnico",
+          "fundamento_legal": "Patrimonio Municipal de Suelo y Vivienda (PMSV)",
+          "beneficiarios_kpi": "Alquileres protegidos topados al 20% del salario medio",
+          "fuera_presupuesto_ordinario": true
+        }
+      ]
+    },
+    {
+      "id": "PRAT-LEG-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "catalogo": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+        "jsonl": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+        "v160": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+        "v172": "Bloqueo tecnológico en Gestiona por falta de expediente previo"
+      },
+      "procedencia": [
+        "catalogo",
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        0
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "Plazos declarados: incorrecto. la base legal correcta es el art. 46.2.b LBRL: convocatoria con al menos 2 días HÁBILES y documentación íntegra a disposición desde el mismo día de la convocatoria; los '10 días' no constan en la ley (podrían estar en el ROM, pendiente)"
+      ],
+      "variantes": [
+        {
+          "fuente": "catalogo",
+          "titulo": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Moción Plenaria",
+          "fundamento_legal": "Art. 77 LBRL y Art. 84 ROF",
+          "beneficiarios_kpi": "Garantía de 48h/10 días de acceso a la documentación plenaria"
+        },
+        {
+          "fuente": "jsonl",
+          "titulo": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Moción Plenaria",
+          "fundamento_legal": "Art. 77 LBRL y Art. 84 ROF",
+          "beneficiarios_kpi": "Garantía de 48h/10 días de acceso a la documentación plenaria",
+          "verificacion_jsonl": {
+            "estado": "no_verificado",
+            "nota": "El art. 77 LBRL, el art. 84 ROF y los plazos de 48 h y 10 días no están comprobados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Moción Ciudadana para el Pleno",
+          "fundamento_legal": "Art. 77 LBRL y Art. 84 ROF",
+          "beneficiarios_kpi": "Garantía de 48h/10 días de acceso a la documentación plenaria"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Bloqueo tecnológico en Gestiona por falta de expediente previo",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta ciudadana (borrador de moción)",
+          "fundamento_legal": "Art. 77 LBRL y Art. 84 ROF",
+          "beneficiarios_kpi": "Garantía de 48h/10 días de acceso a la documentación plenaria",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-LIM-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "jsonl": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata",
+        "v160": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata",
+        "v172": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata"
+      },
+      "procedencia": [
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        0
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [],
+      "variantes": [
+        {
+          "fuente": "jsonl",
+          "titulo": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta de Intervención Directa",
+          "fundamento_legal": "Art. 25.2.b de la LBRL y Pliego de Prescripciones del Contrato de Limpieza",
+          "beneficiarios_kpi": "Baldeo a presión en portales y comercios + fiscalización del 100% de rutas",
+          "verificacion_jsonl": {
+            "estado": "no_verificado",
+            "nota": "El art. 25.2.b de la LBRL y el pliego de la contrata no están revisados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 25.2.b de la LBRL y Pliego de Prescripciones del Contrato de Limpieza",
+          "beneficiarios_kpi": "Baldeo a presión en portales y comercios + fiscalización del 100% de rutas"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Plan de Shock de Limpieza, Baldeo con Hidrolimpiadora y Control por GPS/NFC a la Contrata",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta de Intervención Directa",
+          "fundamento_legal": "Art. 25.2.b de la LBRL y Pliego de Prescripciones del Contrato de Limpieza",
+          "beneficiarios_kpi": "Baldeo a presión en portales y comercios + fiscalización del 100% de rutas",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-LIM-002",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "jsonl": "Censo Genético Canino (ADN) y Obligación de Neutralización de Orines",
+        "v160": "Censo Genético Canino (ADN) y Obligación de Neutralización de Orines",
+        "v172": "Plan de Control de Incivismo Canino y Obligación de Neutralización de Orines (Sin ADN)"
+      },
+      "procedencia": [
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        150000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "El título difiere entre fuentes."
+      ],
+      "variantes": [
+        {
+          "fuente": "jsonl",
+          "titulo": "Censo Genético Canino (ADN) y Obligación de Neutralización de Orines",
+          "impacto_presupuestario_eur": 150000,
+          "estado_declarado": "Propuesta de Ordenanza",
+          "fundamento_legal": "Ordenanza Municipal de Convivencia y Art. 25.2.j de la LBRL",
+          "beneficiarios_kpi": "Erradicación de manchas y malos olores por heces/orines en aceras y portales",
+          "verificacion_jsonl": {
+            "estado": "no_verificado",
+            "nota": "Requiere una ordenanza municipal. El coste de 150.000 € no está verificado."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Censo Genético Canino (ADN) y Obligación de Neutralización de Orines",
+          "impacto_presupuestario_eur": 150000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Ordenanza Municipal de Convivencia y Art. 25.2.j de la LBRL",
+          "beneficiarios_kpi": "Erradicación de manchas y malos olores por heces/orines en aceras y portales"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Plan de Control de Incivismo Canino y Obligación de Neutralización de Orines (Sin ADN)",
+          "impacto_presupuestario_eur": 150000,
+          "estado_declarado": "Propuesta de Ordenanza",
+          "fundamento_legal": "Ordenanza Municipal de Convivencia y Art. 25.2.j de la LBRL",
+          "beneficiarios_kpi": "Erradicación de manchas y malos olores en aceras y portales (Control mediante inspección ordinaria, eliminación total de rastreo por ADN)",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-LIM-003",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "jsonl": "Tasa Municipal por Tenencia de Perros con Bonificación 100% por Civismo Acreditado (Fotos/Vídeos/App)",
+        "v160": "Tasa Municipal por Tenencia de Perros con Bonificación 100% por Civismo Acreditado (Fotos/Vídeos/App)",
+        "v172": "Impuesto Municipal de Perros con Devolución 100% condicionada a Uso de Pipican y Evidencia"
+      },
+      "procedencia": [
+        "jsonl",
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        450000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [
+        "El título difiere entre fuentes."
+      ],
+      "variantes": [
+        {
+          "fuente": "jsonl",
+          "titulo": "Tasa Municipal por Tenencia de Perros con Bonificación 100% por Civismo Acreditado (Fotos/Vídeos/App)",
+          "impacto_presupuestario_eur": 450000,
+          "estado_declarado": "Propuesta de Ordenanza Fiscal con Incentivo Ciudadano",
+          "fundamento_legal": "Art. 20 a 27 del TRLRHL, Art. 25.2.b LBRL y Ordenanza de Convivencia",
+          "beneficiarios_kpi": "Coste 0€ para propietarios cívicos que demuestren limpieza activa con foto/vídeo + financiación de baldeo con resto",
+          "verificacion_jsonl": {
+            "estado": "riesgo_legal",
+            "nota": "El art. 20.1 del TRLRHL exige que la tasa esté ligada a un servicio o actividad municipal que afecte o beneficie al sujeto pasivo. Tener un perro por sí solo podría no cumplirlo. Hay un precedente en una tasa metropolitana de animales de compañía, pero no está confirmado para El Prat. Los 450.000 € no están verificados."
+          }
+        },
+        {
+          "fuente": "v160",
+          "titulo": "Tasa Municipal por Tenencia de Perros con Bonificación 100% por Civismo Acreditado (Fotos/Vídeos/App)",
+          "impacto_presupuestario_eur": 450000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 20 a 27 del TRLRHL, Art. 25.2.b LBRL y Ordenanza de Convivencia",
+          "beneficiarios_kpi": "Coste 0€ para propietarios cívicos que demuestren limpieza activa con foto/vídeo + financiación de baldeo con resto"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Impuesto Municipal de Perros con Devolución 100% condicionada a Uso de Pipican y Evidencia",
+          "impacto_presupuestario_eur": 450000,
+          "estado_declarado": "Propuesta de Ordenanza Fiscal con Incentivo Ciudadano",
+          "fundamento_legal": "Art. 20 a 27 del TRLRHL, Art. 25.2.b LBRL y Ordenanza de Convivencia",
+          "beneficiarios_kpi": "Se devolverá el importe íntegro del impuesto SOLO a las personas que acrediten con fotografías y vídeos que limpian los desechos de sus perros Y que hacen uso de los pipicanes.",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-SAL-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "v160": "Complemento de Equiparación y Salarios Dignos para Servicios Públicos (Limpieza, Brigadas, Prat Espais)",
+        "v172": "Complemento de Equiparación y Salarios Dignos para Servicios Públicos (Limpieza, Brigadas, Prat Espais)"
+      },
+      "procedencia": [
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        -1800000
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [],
+      "variantes": [
+        {
+          "fuente": "v160",
+          "titulo": "Complemento de Equiparación y Salarios Dignos para Servicios Públicos (Limpieza, Brigadas, Prat Espais)",
+          "impacto_presupuestario_eur": -1800000,
+          "estado_declarado": "Idea Técnica Independiente",
+          "fundamento_legal": "Art. 126 del TRLEEP y Convenio Colectivo Municipal",
+          "beneficiarios_kpi": "Subida salarial directa para +600 trabajadores de servicios públicos sin coste impositivo para el vecino (financiado con BICS)"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Complemento de Equiparación y Salarios Dignos para Servicios Públicos (Limpieza, Brigadas, Prat Espais)",
+          "impacto_presupuestario_eur": -1800000,
+          "estado_declarado": "En diseño técnico",
+          "fundamento_legal": "Art. 126 del TRLEEP y Convenio Colectivo Municipal",
+          "beneficiarios_kpi": "Subida salarial directa para +600 trabajadores de servicios públicos sin coste impositivo para el vecino (financiado con BICS)",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    },
+    {
+      "id": "PRAT-COM-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "v160": "Programa Bono-Comercio Prat (Estímulo de Comercio Local ajustado)",
+        "v172": "Programa Bono-Comercio Prat (Estímulo de Comercio Local ajustado)"
+      },
+      "procedencia": [
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        -700000,
+        -550000
+      ],
+      "estado_cifra": "contradicha",
+      "notas": [
+        "Los registros v1.6.0 y v1.7.2 declaran -700.000 €. Documentos de Drive (contexto_proyecto_matriz_el_prat.json, dossier ejecutivo y balance_presupuestario_el_prat.csv) declaran -550.000 €. No se elige un valor."
+      ],
+      "variantes": [
+        {
+          "fuente": "v160",
+          "titulo": "Programa Bono-Comercio Prat (Estímulo de Comercio Local ajustado)",
+          "impacto_presupuestario_eur": -700000,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 25.2.n de la LBRL",
+          "beneficiarios_kpi": "Inyección directa en comercio local manteniendo un colchón estricto de superávit positivo (+300.000 €)"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Programa Bono-Comercio Prat (Estímulo de Comercio Local ajustado)",
+          "impacto_presupuestario_eur": -700000,
+          "estado_declarado": "Propuesta ciudadana",
+          "fundamento_legal": "Art. 25.2.n de la LBRL",
+          "beneficiarios_kpi": "Inyección directa en comercio local manteniendo un colchón estricto de superávit positivo (+300.000 €)",
+          "fuera_presupuesto_ordinario": false
+        }
+      ],
+      "procedencia_adicional": [
+        "Drive: contexto_proyecto_matriz_el_prat.json",
+        "Drive: balance_presupuestario_el_prat.csv",
+        "Drive: Dossier_Ejecutivo_Proyecto_Matriz_El_Prat.pdf"
+      ]
+    },
+    {
+      "id": "PRAT-SER-001",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis",
+      "titulo_por_fuente": {
+        "v160": "Plan de Excelencia en Servicios Públicos Cero Impuestos (Ventanilla 24/7 y Gestión Eficiente)",
+        "v172": "Plan de Excelencia en Servicios Públicos Cero Impuestos (Ventanilla 24/7 y Gestión Eficiente)"
+      },
+      "procedencia": [
+        "v160",
+        "v172"
+      ],
+      "impactos_declarados_eur": [
+        0
+      ],
+      "estado_cifra": "PENDIENTE DE VERIFICACIÓN",
+      "notas": [],
+      "variantes": [
+        {
+          "fuente": "v160",
+          "titulo": "Plan de Excelencia en Servicios Públicos Cero Impuestos (Ventanilla 24/7 y Gestión Eficiente)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta Ciudadana Independiente",
+          "fundamento_legal": "Art. 25 y 26 de la LBRL",
+          "beneficiarios_kpi": "Optimización del 100% de equipamientos y trámites municipales con congelación tributaria absoluta"
+        },
+        {
+          "fuente": "v172",
+          "titulo": "Plan de Excelencia en Servicios Públicos Cero Impuestos (Ventanilla 24/7 y Gestión Eficiente)",
+          "impacto_presupuestario_eur": 0,
+          "estado_declarado": "Propuesta de Directiva",
+          "fundamento_legal": "Art. 25 y 26 de la LBRL",
+          "beneficiarios_kpi": "Optimización del 100% de equipamientos y trámites municipales con congelación tributaria absoluta",
+          "fuera_presupuesto_ordinario": false
+        }
+      ]
+    }
+  ],
+  "contradicciones": [
+    {
+      "id": "C1",
+      "tema": "Ingreso adicional BICS/BICE +6,1 M€",
+      "valores": [
+        {
+          "valor_eur": 6100000,
+          "fuentes": [
+            "catalogo",
+            "jsonl",
+            "v160",
+            "v172"
+          ]
+        }
+      ],
+      "estado": "contradicha",
+      "motivo": "catalogo_mejoras.yaml marca «+6,1 M€» como incorrecto: El Prat ya aplica el 1,30 % a los BICE en 2026 (OF1 art. 7.1.d), por lo que no habría ingreso adicional por esa vía. No se elige un valor alternativo.",
+      "fuente_revision": "https://github.com/canelonemf-byte/matriz-el-prat/blob/main/catalogo_mejoras.yaml"
+    },
+    {
+      "id": "C2",
+      "tema": "Superávit / colchón de seguridad +300.000 €/año",
+      "valores": [
+        {
+          "valor_eur": 300000,
+          "fuentes": [
+            "v160",
+            "v172"
+          ],
+          "campo": "colchon_de_seguridad_anual_eur"
+        }
+      ],
+      "estado": "contradicha",
+      "motivo": "El colchón de +300.000 € se presenta como garantizado en los registros v1.6.0 y v1.7.2 y en documentos de Drive, pero depende del ingreso adicional BICS de +6,1 M€, marcado como incorrecto en el catálogo. No se sustituye por otra cifra."
+    },
+    {
+      "id": "C3",
+      "tema": "Bono-Comercio Prat (PRAT-COM-001)",
+      "valores": [
+        {
+          "valor_eur": -550000,
+          "fuentes": [
+            "Drive: contexto_proyecto_matriz_el_prat.json, Dossier_Ejecutivo_Proyecto_Matriz_El_Prat.pdf, balance_presupuestario_el_prat.csv"
+          ]
+        },
+        {
+          "valor_eur": -700000,
+          "fuentes": [
+            "v160",
+            "v172"
+          ]
+        }
+      ],
+      "estado": "contradicha",
+      "motivo": "Hay dos importes declarados para la misma propuesta. No se elige uno."
+    },
+    {
+      "id": "C4",
+      "tema": "PRAT-VIV-001 signo del impacto",
+      "valores": [
+        {
+          "valor_eur": -54000000,
+          "fuentes": [
+            "catalogo",
+            "jsonl",
+            "v160",
+            "v172"
+          ]
+        }
+      ],
+      "estado": "PENDIENTE DE VERIFICACIÓN",
+      "motivo": "El catálogo registra que la hoja de Drive «Registro_Maestro_Mejoras_El_Prat» declara +54.000.000 €, con signo distinto. Esa hoja no se localizó en esta revisión, así que la contradicción de signo queda PENDIENTE DE VERIFICACIÓN."
+    },
+    {
+      "id": "C5",
+      "tema": "PRAT-LIM-002 título",
+      "estado": "contradicha",
+      "motivo": "JSONL y v1.6.0: «Censo Genético Canino (ADN)…». v1.7.2: «Plan de Control de Incivismo Canino… (Sin ADN)». Mismo importe declarado: 150.000 €."
+    }
+  ],
+  "iniciativas": [
+    {
+      "id_original": "IA-2026-10-24-742",
+      "titulo": "Recuperar el presupuesto de formación del personal",
+      "origen": "IA (reglas)",
+      "estado": "propuesta",
+      "fuente": "https://analisi.transparenciacatalunya.cat/d/4g9s-gzp6",
+      "impacto": "Coste: 53.197 € (diferencia entre ambos años)",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-742-a",
+      "nota_id": "El identificador original IA-2026-10-24-742 estaba duplicado en docs/INICIATIVAS.md. Se añade el sufijo -a solo en este Contador Maestro; el archivo de origen no se modifica.",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-24-736",
+      "titulo": "Destinar parte del superávit a inversiones financieramente sostenibles con beneficio directo para los vecinos",
+      "origen": "IA (reglas)",
+      "estado": "propuesta",
+      "fuente": "https://analisi.transparenciacatalunya.cat/d/ytva-5kp3",
+      "impacto": "No calculable hasta conocer el remanente de tesorería (pendiente)",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-736",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-24-904",
+      "titulo": "Publicar en el portal la ejecución trimestral del presupuesto y la ejecución de convenios",
+      "origen": "IA (reglas)",
+      "estado": "propuesta",
+      "fuente": "inventario_obligaciones.yaml",
+      "impacto": "Sin coste económico relevante; mejora el control ciudadano",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-904",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-24-742",
+      "titulo": "Recuperar la formación del personal",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-742-b",
+      "nota_id": "El identificador original IA-2026-10-24-742 estaba duplicado en docs/INICIATIVAS.md. Se añade el sufijo -b solo en este Contador Maestro; el archivo de origen no se modifica.",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-24-929",
+      "titulo": "Pedir el remanente y, si la ley lo permite, un plan de inversiones útiles",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-929",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-24-087",
+      "titulo": "Pedir los documentos que faltan del presupuesto y de los convenios",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-24",
+      "id": "IA-2026-10-24-087",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-26-649",
+      "titulo": "Pedir un plan de inversiones con el sobrante, si hay remanente de tesorería",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-26",
+      "id": "IA-2026-10-26-649",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-26-278",
+      "titulo": "Pedir la ejecución trimestral del presupuesto y la de los convenios",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-26",
+      "id": "IA-2026-10-26-278",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-28-083",
+      "titulo": "Pedir que parte del sobrante se use en inversiones útiles para los vecinos",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-28",
+      "id": "IA-2026-10-28-083",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-28-042",
+      "titulo": "Pedir la publicación de la ejecución del presupuesto y de los convenios",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-28",
+      "id": "IA-2026-10-28-042",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    },
+    {
+      "id_original": "IA-2026-10-29-978",
+      "titulo": "Pedir un plan de inversiones con el sobrante, solo si hay remanente de tesorería",
+      "origen": "IA (grok-4.7)",
+      "estado": "propuesta",
+      "fuente": "IA (ver informe)",
+      "impacto": "ver informe",
+      "fecha": "2026-10-29",
+      "id": "IA-2026-10-29-978",
+      "caracter": "no_oficial",
+      "naturaleza": "hipotesis"
+    }
+  ],
+  "ids_duplicados_resueltos": [
+    {
+      "id_original": "IA-2026-10-24-742",
+      "id_asignado": "IA-2026-10-24-742-a",
+      "titulo": "Recuperar el presupuesto de formación del personal",
+      "origen": "IA (reglas)"
+    },
+    {
+      "id_original": "IA-2026-10-24-742",
+      "id_asignado": "IA-2026-10-24-742-b",
+      "titulo": "Recuperar la formación del personal",
+      "origen": "IA (grok-4.7)"
+    }
+  ]
+}

@@ -15,6 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
       - name: Compilar módulos Python
         run: |
           set -e
@@ -22,11 +26,11 @@ jobs:
           if [ ${#files[@]} -eq 0 ]; then echo "Sin archivos Python"; exit 0; fi
           python -m py_compile "${files[@]}"
           echo "py_compile OK (${#files[@]} archivos)"
-      - name: Tests (si existen)
+      - name: Tests
         run: |
           if [ -d tests ] || [ -d test ]; then
-            pip install pytest -q || true
-            python -m pytest -q || true
+            python -m pytest -q
           else
             echo "Sin directorio tests"
+            exit 1
           fi
