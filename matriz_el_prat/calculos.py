@@ -30,10 +30,16 @@ def tipo_aplicable(clase: str, uso: str = "", valor_catastral: float = 0.0) -> f
 
 def cuota_ibi(base_liquidable, clase="urbana", uso="", valor_catastral=None, bonificacion_pct=0.0, tipo=None) -> dict:
     """Cuota íntegra = base liquidable × tipo (art. 71 TRLRHL); cuota líquida = íntegra − bonificaciones (arts. 73-74)."""
+    if clase not in LIMITES_TRLRHL:
+        raise ValueError(f"clase desconocida: {clase!r}; válidas: {sorted(LIMITES_TRLRHL)}")
+    if not (0.0 <= bonificacion_pct <= 100.0):
+        raise ValueError("bonificacion_pct debe estar entre 0 y 100")
     if base_liquidable in (None, "", PENDIENTE):
         return {"estado": PENDIENTE, "falta": ["base_liquidable (recibo IBI o Sede Electrónica del Catastro)"]}
+    if base_liquidable < 0:
+        raise ValueError("base_liquidable no puede ser negativa")
     t = tipo if tipo is not None else tipo_aplicable(clase, uso, valor_catastral if valor_catastral is not None else base_liquidable)
-    lo, hi = LIMITES_TRLRHL["urbana" if clase == "urbana" else clase]
+    lo, hi = LIMITES_TRLRHL[clase]
     integra = round(base_liquidable * t / 100, 2)
     liquida = round(integra * (1 - bonificacion_pct / 100), 2)
     return {"estado": "ok", "clase": clase, "tipo_pct": t, "cuota_integra": integra, "cuota_liquida": liquida,
@@ -69,12 +75,18 @@ def simular_cambio_tipo(clase: str, tipo_nuevo: float, base_liquidable_total=Non
 
 def base_implicita(variacion_eur: float, tipo_actual: float, tipo_nuevo: float) -> float:
     """Base liquidable que haría falta para que una cifra de impacto declarada sea coherente."""
+    if abs(tipo_nuevo - tipo_actual) < 1e-12:
+        raise ValueError("tipo_nuevo y tipo_actual no pueden ser iguales")
     return round(variacion_eur / ((tipo_nuevo - tipo_actual) / 100), 2)
 
 
 def tasa_residuos_pxg(tarifa_base=None, bonificacion_pct=0.0, coste_servicio_total=None, recaudacion_prevista=None) -> dict:
     """Ley 7/2022 art. 11.3: tasa específica, diferenciada y NO deficitaria; puede incluir pago por generación.
     Las bonificaciones deben compensarse para que la recaudación cubra el coste (TRLRHL art. 24.2 como límite superior)."""
+    if not (0.0 <= bonificacion_pct <= 100.0):
+        raise ValueError("bonificacion_pct debe estar entre 0 y 100")
+    if coste_servicio_total not in (None, "", PENDIENTE) and coste_servicio_total <= 0:
+        raise ValueError("coste_servicio_total debe ser mayor que 0")
     falta = [n for n, v in [("tarifa_base (OF 26 El Prat 2026)", tarifa_base), ("coste_servicio_total", coste_servicio_total),
                             ("recaudacion_prevista", recaudacion_prevista)] if v in (None, "", PENDIENTE)]
     out = {"fundamento": ["Ley 7/2022 art. 11.3", "TRLRHL arts. 20 y 24"], "falta": falta}

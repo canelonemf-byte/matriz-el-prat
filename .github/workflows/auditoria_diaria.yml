@@ -20,6 +20,9 @@ defaults:
   run:
     working-directory: proyecto_matriz_v1_7_2
 
+permissions:
+  contents: read
+
 jobs:
   auditoria_y_despliegue:
     runs-on: ubuntu-latest

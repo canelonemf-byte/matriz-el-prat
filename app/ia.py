@@ -113,11 +113,11 @@ def chat(sistema: str, usuario: str, modo: str | None = None) -> str:
     raise RuntimeError("sin IA")
 
 
-_NUM = re.compile(r"(?<![\w\[])(\d{1,3}(?:[.,\s ]\d{3})+(?:[,.]\d+)?|\d+(?:[,.]\d+)?)\s*(M€|millones|mill\.|k€|mil\b|%)?", re.I)
+_NUM = re.compile(r"(?<![\w\[])(\d{1,3}(?:[.,\s\u00a0\u202f]\d{3})+(?:[,.]\d+)?|\d+(?:[,.]\d+)?)\s*(M€|millones|mill\.|k€|mil\b|%)?", re.I)
 
 
 def _valor(t: str, suf: str | None):
-    t = t.replace(" ", "").replace(" ", "")
+    t = re.sub(r"[\s\u00a0\u202f]+", "", t)
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", t) or re.fullmatch(r"\d+,\d+", t):
         t = t.replace(".", "").replace(",", ".")
     elif re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", t):

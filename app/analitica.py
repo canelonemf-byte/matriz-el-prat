@@ -62,23 +62,36 @@ def totales_anuales(liq: pd.DataFrame) -> pd.DataFrame:
     Población implícita = importe / €/hab del propio dataset."""
     if liq.empty:
         return pd.DataFrame()
-    t = liq[liq.doc.isin(["IN", "DE"])].pivot_table(index="any", columns="doc", values="importe", aggfunc="sum").fillna(0)
+    sub = liq[liq.doc.isin(["IN", "DE"])]
+    if sub.empty:
+        return pd.DataFrame()
+    t = sub.pivot_table(index="any", columns="doc", values="importe", aggfunc="sum").fillna(0.0)
     t = t.rename(columns={"IN": "ingresos", "DE": "gastos"})
+    for col in ("ingresos", "gastos"):
+        if col not in t.columns:
+            t[col] = 0.0
     t["saldo"] = t["ingresos"] - t["gastos"]
     x = liq[(liq.doc == "IN") & (liq.eur_hab > 0)]
-    t["poblacion"] = (x.importe / x.eur_hab).groupby(x["any"]).median().round()
-    t["gasto_por_hab"] = t["gastos"] / t["poblacion"]
+    if not x.empty:
+        t["poblacion"] = (x.importe / x.eur_hab).groupby(x["any"]).median().round()
+    else:
+        t["poblacion"] = np.nan
+    t["gasto_por_hab"] = np.where(t["poblacion"] > 0, t["gastos"] / t["poblacion"], np.nan)
     return t.reset_index()
 
 
 def deflactar(serie: pd.Series, anios: pd.Series, base: int | None = None):
     """Euros constantes: X_real = X_nominal × IPC_base / IPC_año (IPC INE, media anual). Devuelve (serie, base) o (None, None)."""
     ipc = cargar("ipc")
-    if not ipc:
+    if not ipc or not ipc.get("anual"):
         return None, None
-    tabla = {int(k): v["media"] for k, v in ipc["anual"].items() if v["meses"] == 12}
-    base = base or max(tabla)
-    vals = [s * tabla[base] / tabla[a] if a in tabla else np.nan for s, a in zip(serie, anios)]
+    tabla = {int(k): float(v["media"]) for k, v in ipc["anual"].items() if v.get("meses") == 12 and v.get("media", 0) > 0}
+    if not tabla:
+        return None, None
+    base = max(tabla) if base is None else int(base)
+    if base not in tabla:
+        return None, None
+    vals = [s * tabla[base] / tabla[int(a)] if (pd.notna(a) and int(a) in tabla and pd.notna(s)) else np.nan for s, a in zip(serie, anios)]
     return pd.Series(vals, index=serie.index), base
 
 
@@ -89,21 +102,44 @@ def cagr(v0: float, v1: float, n: int) -> float:
     return (v1 / v0) ** (1 / n) - 1
 
 
+_TCRIT_95 = {
+    1: 12.7062, 2: 4.3027, 3: 3.1824, 4: 2.7764, 5: 2.5706, 6: 2.4469, 7: 2.3646, 8: 2.3060,
+    9: 2.2622, 10: 2.2281, 11: 2.2010, 12: 2.1788, 13: 2.1604, 14: 2.1448, 15: 2.1314,
+    16: 2.1199, 17: 2.1098, 18: 2.1009, 19: 2.0930, 20: 2.0860, 21: 2.0796, 22: 2.0739,
+    23: 2.0687, 24: 2.0639, 25: 2.0595, 26: 2.0555, 27: 2.0518, 28: 2.0484, 29: 2.0452, 30: 2.0423,
+}
+
+
+def _t_crit_95(df: int) -> float:
+    """Cuantil bilateral t_{0.975, df} exacto (tabla df=1..30 y Cornish-Fisher para df>30)."""
+    if df in _TCRIT_95:
+        return _TCRIT_95[df]
+    z = 1.959963984540054
+    return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df ** 2)
+
+
 def tendencia_log(anios, valores, horizonte: int = 2):
     """Ajuste log-lineal ln(y) = a + b·t por mínimos cuadrados. Crecimiento anual = e^b − 1.
     Previsión con intervalo de predicción al 95 % (± t·s·sqrt(1 + 1/n + (t0−t̄)²/Sxx)). Requiere ≥ 4 puntos > 0."""
-    a = np.array([x for x, y in zip(anios, valores) if y and y > 0], dtype=float)
-    y = np.array([math.log(y) for y in valores if y and y > 0])
-    if len(a) < 4:
+    pares = [(float(x), float(y)) for x, y in zip(anios, valores)
+             if x is not None and y is not None and math.isfinite(float(x)) and math.isfinite(float(y)) and float(y) > 0]
+    if len(pares) < 4:
+        return None
+    a = np.array([p[0] for p in pares], dtype=float)
+    y = np.array([math.log(p[1]) for p in pares], dtype=float)
+    sxx = float(((a - a.mean()) ** 2).sum())
+    if sxx <= 0:
         return None
     b, c = np.polyfit(a, y, 1)
-    res = y - (b * a + c); n = len(a); s = math.sqrt((res ** 2).sum() / (n - 2)); sxx = ((a - a.mean()) ** 2).sum()
-    tcrit = {2: 4.30, 3: 3.18, 4: 2.78, 5: 2.57, 6: 2.45, 7: 2.36, 8: 2.31, 9: 2.26, 10: 2.23}.get(n - 2, 2.2 if n < 30 else 1.96)
+    res = y - (b * a + c); n = len(a); s = math.sqrt(float((res ** 2).sum()) / (n - 2))
+    tcrit = _t_crit_95(n - 2)
+    sst = float(((y - y.mean()) ** 2).sum())
+    r2 = 1.0 if sst == 0 else 1.0 - float((res ** 2).sum()) / sst
     prev = []
     for k in range(1, horizonte + 1):
         t0 = a.max() + k; m = b * t0 + c; e = tcrit * s * math.sqrt(1 + 1 / n + (t0 - a.mean()) ** 2 / sxx)
         prev.append({"any": int(t0), "prevision": math.exp(m), "min95": math.exp(m - e), "max95": math.exp(m + e)})
-    return {"crecimiento_anual": math.exp(b) - 1, "r2": 1 - (res ** 2).sum() / ((y - y.mean()) ** 2).sum(), "prevision": prev, "n": n}
+    return {"crecimiento_anual": math.exp(b) - 1, "r2": r2, "prevision": prev, "n": n}
 
 
 def ejecucion(liq: pd.DataFrame, pres: pd.DataFrame, anio: int, clasif: str = "E", partida: str = "D") -> pd.DataFrame:
@@ -114,8 +150,10 @@ def ejecucion(liq: pd.DataFrame, pres: pd.DataFrame, anio: int, clasif: str = "E
     l = liq[(liq["any"] == anio) & (liq.doc == doc)][["codigo", "nombre", "importe"]]
     if p.empty or l.empty:
         return pd.DataFrame()
-    m = l.merge(p, on="codigo", how="outer", suffixes=("_ejecutado", "_inicial")).fillna(0)
-    m["nombre"] = [TRAD.get((doc, str(c)), n) if not n else n for c, n in zip(m.codigo, m.nombre)]
+    m = l.merge(p, on="codigo", how="outer", suffixes=("_ejecutado", "_inicial"))
+    m["importe_ejecutado"] = m["importe_ejecutado"].fillna(0.0)
+    m["importe_inicial"] = m["importe_inicial"].fillna(0.0)
+    m["nombre"] = [n if (isinstance(n, str) and n) else TRAD.get((doc, str(c)), str(c)) for c, n in zip(m.codigo, m.nombre)]
     m["ejecucion_pct"] = np.where(m.importe_inicial > 0, m.importe_ejecutado / m.importe_inicial * 100, np.nan)
     m["no_ejecutado"] = m.importe_inicial - m.importe_ejecutado
     return m.sort_values("codigo")
@@ -148,26 +186,31 @@ def personal_grupos(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def formacion(df: pd.DataFrame) -> pd.Series:
-    return df[df.codigo == "160200"].set_index("any").importe
+    return df[df.codigo == "160200"].set_index("any").importe.sort_index()
 
 
 def anomalias_contratos(df: pd.DataFrame) -> pd.DataFrame:
-    """Marca contratos atípicos: (1) IQR sobre ln(importe) por tipo: fuera de [Q1−1,5·IQR, Q3+1,5·IQR];
+    """Marca contratos atípicos: (1) IQR sobre ln(importe) por tipo: superior a Q3+1,5·IQR;
     (2) z-score de ln(importe) > 3; (3) contrato menor por encima de umbrales LCSP art. 118 (15.000 € servicios/suministros,
     40.000 € obras; el dataset puede incluir IVA, por eso es 'revisar', no una infracción)."""
     if df.empty:
         return df
     d = df[df.importe > 0].copy()
+    if d.empty:
+        return d.assign(ln=pd.Series(dtype=float), z=pd.Series(dtype=float),
+                        iqr_alto=pd.Series(dtype=bool), menor_sobre_umbral=pd.Series(dtype=bool),
+                        motivo=pd.Series(dtype=str))
     d["ln"] = np.log(d.importe)
     out = []
-    for tipo, g in d.groupby("tipo"):
+    for tipo, g in d.groupby("tipo", dropna=False):
         q1, q3 = g.ln.quantile([.25, .75]); iqr = q3 - q1
-        z = (g.ln - g.ln.mean()) / (g.ln.std() or 1)
+        std = g.ln.std()
+        z = pd.Series(0.0, index=g.index) if (pd.isna(std) or std == 0) else (g.ln - g.ln.mean()) / std
         g = g.assign(z=z, iqr_alto=g.ln > q3 + 1.5 * iqr)
         out.append(g)
     d = pd.concat(out)
-    obra = d.tipo.str.contains("OBRES", case=False, na=False)
-    menor = d.procedimiento.str.contains("enor", na=False)
+    obra = d.tipo.astype(str).str.contains(r"OBR[AE]S", case=False, na=False, regex=True)
+    menor = d.procedimiento.astype(str).str.contains("enor", case=False, na=False)
     d["menor_sobre_umbral"] = menor & (((~obra) & (d.importe > 15000)) | (obra & (d.importe > 40000)))
     d["motivo"] = [", ".join(m for m, f in (("IQR alto", a), ("z>3", z > 3), ("menor > umbral LCSP", u)) if f)
                    for a, z, u in zip(d.iqr_alto, d.z, d.menor_sobre_umbral)]
@@ -178,18 +221,30 @@ def fraccionamiento(df: pd.DataFrame) -> pd.DataFrame:
     """Señal de posible fraccionamiento: mismo órgano + mismo adjudicatario (persona jurídica) + mismo año, ≥3 contratos menores
     cuya suma supera 15.000 €. Es solo un indicio para revisar."""
     if df.empty:
-        return df
-    m = df[df.procedimiento.str.contains("enor", na=False) & ~df.adjudicatario.str.startswith("(no se muestra")]
+        return pd.DataFrame(columns=["organo", "any", "adjudicatario", "n", "total"])
+    m = df[df.procedimiento.astype(str).str.contains("enor", case=False, na=False)
+           & df.adjudicatario.notna()
+           & ~df.adjudicatario.astype(str).str.startswith("(no se muestra")]
+    if m.empty:
+        return pd.DataFrame(columns=["organo", "any", "adjudicatario", "n", "total"])
     g = m.groupby(["organo", "any", "adjudicatario"]).agg(n=("importe", "size"), total=("importe", "sum")).reset_index()
     return g[(g.n >= 3) & (g.total > 15000)].sort_values("total", ascending=False)
 
 
-def zscore_variaciones(liq: pd.DataFrame, doc: str = "CF") -> pd.DataFrame:
+def zscore_variaciones(liq: pd.DataFrame, doc: str = "CF") -> tuple[pd.DataFrame, int | None]:
     """Variación interanual por partida y z-score de esa variación respecto a su propio histórico; |z| > 2 = cambio inusual."""
-    p = liq[liq.doc == doc].pivot_table(index="any", columns="nombre", values="importe", aggfunc="sum").sort_index()
+    if liq.empty:
+        return pd.DataFrame(columns=["variacion_pct", "z"]), None
+    sub = liq[liq.doc == doc]
+    if sub.empty:
+        return pd.DataFrame(columns=["variacion_pct", "z"]), None
+    p = sub.pivot_table(index="any", columns="nombre", values="importe", aggfunc="sum").sort_index()
+    if len(p) < 2:
+        return pd.DataFrame(columns=["variacion_pct", "z"]), int(p.index.max())
     v = p.pct_change(fill_method=None) * 100
-    z = (v - v.mean()) / v.std()
-    last = v.index.max()
+    std = v.std().replace(0, np.nan)
+    z = (v - v.mean()) / std
+    last = int(v.index.max())
     return pd.DataFrame({"variacion_pct": v.loc[last], "z": z.loc[last]}).dropna().sort_values("z", key=abs, ascending=False), last
 
 
